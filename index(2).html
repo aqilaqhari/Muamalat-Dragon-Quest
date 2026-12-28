@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muamalat Dragon Quest</title>
+<meta name="claude:search" content="A 2D pixel-art educational adventure about sale-based contracts in Fiqh Muamalat with a live online island lobby. Players pick a character, meet other online players walking around a shared desert souq with usernames above their heads, then start their own solo dragon quest: 15 dragons, a question each, three answers, three lives. Background Arabic-style music with a volume slider. Looks like a retro top-down RPG with a Roblox-style social hub.">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e7d6a8; --panel:#f6ecd0; --text:#2a2118; --muted:#6a5a40; --line:#2a2118;
+  --lapis:#1f4f8f; --lapis-text:#ffffff; --gold:#d79a1c; --ok:#1f8a58; --bad:#b3262e; --veil:rgba(20,16,10,.78);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101a2c; --panel:#1d2a42; --text:#f3ead2; --muted:#b5a888; --line:#05080f;
+    --lapis:#6aa6ff; --lapis-text:#06142b; --gold:#f0b83c; --ok:#2fae74; --bad:#e0505a; --veil:rgba(2,5,12,.82);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101a2c; --panel:#1d2a42; --text:#f3ead2; --muted:#b5a888; --line:#05080f;
+  --lapis:#6aa6ff; --lapis-text:#06142b; --gold:#f0b83c; --ok:#2fae74; --bad:#e0505a; --veil:rgba(2,5,12,.82);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Courier New",ui-monospace,monospace;font-weight:800;line-height:1.2;margin:0 0 8px}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scr{max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.btn{background:var(--lapis);color:var(--lapis-text);border:3px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:8px;padding:9px 18px;font-weight:800}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.alt{background:var(--panel);color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.muted{color:var(--muted)}
+.title{text-align:center;margin-top:10px}
+.title h1{letter-spacing:1px;text-shadow:3px 3px 0 var(--gold)}
+.bar{height:14px;border:3px solid var(--line);border-radius:7px;background:var(--panel);overflow:hidden;max-width:300px;margin:14px auto}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+ul.obj{margin:6px 0 0;padding-left:20px}
+.chip{display:inline-block;background:var(--panel);border:3px solid var(--line);border-radius:999px;padding:1px 12px;font-weight:800;font-size:14px}
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chr{background:var(--panel);border:3px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-weight:700;font-size:14px}
+.chr[aria-pressed="true"]{outline:4px solid var(--gold);outline-offset:1px}
+.chr canvas{width:100%;max-width:96px;image-rendering:pixelated;display:block;margin:0 auto 4px}
+.sw{display:flex;gap:10px;margin:8px 0}
+.sw button{width:42px;height:42px;border-radius:8px;border:3px solid var(--line)}
+.sw button[aria-pressed="true"]{outline:4px solid var(--gold);outline-offset:2px}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+input[type=text]{font:inherit;padding:9px;border-radius:8px;border:3px solid var(--line);background:var(--panel);color:var(--text);width:100%;max-width:260px}
+select{font:inherit;padding:8px;border-radius:8px;border:3px solid var(--line);background:var(--panel);color:var(--text)}
+.vol{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vol label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px}
+input[type=range]{accent-color:var(--gold);width:120px}
+#s-game{max-width:780px;margin:0 auto;padding:8px 10px}
+#hud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-family:"Courier New",ui-monospace,monospace;font-weight:800;font-size:14px}
+#hud .tag{background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:1px 8px}
+#hud .sp{flex:1}
+#hud button{background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:1px 8px;font-weight:800}
+#hud input[type=range]{width:70px}
+#hud.lobby .q{display:none}
+.wrap{position:relative;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:8px;overflow:hidden;background:#222}
+canvas#cv{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;image-rendering:crisp-edges}
+#prompt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--panel);border:3px solid var(--line);border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+#netNote{position:absolute;left:6px;bottom:6px;background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700}
+.pad{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;user-select:none;-webkit-user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
+.dpad button,.abtn,.ebtn{touch-action:none;background:var(--panel);border:3px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:10px;font-weight:800;font-size:22px}
+.dpad button.on,.abtn:active,.ebtn:active{background:var(--gold)}
+.abtn{width:76px;height:76px;border-radius:50%;font-size:26px}
+.ebtn{width:76px;height:44px;font-size:15px;margin-bottom:8px;display:block}
+@media (hover:hover) and (pointer:fine){.pad{display:none}}
+.ov{position:fixed;inset:0;background:var(--veil);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px));overflow:auto;z-index:30}
+.ov .card{width:100%;max-width:560px;max-height:100%;overflow:auto;margin:0}
+.flash{animation:fl .5s}
+@keyframes fl{0%{box-shadow:0 0 0 999px rgba(179,38,46,.55) inset}100%{box-shadow:0 4px 0 var(--line)}}
+.rad{animation:rd .9s}
+@keyframes rd{0%{box-shadow:0 0 40px 10px rgba(47,174,116,.9),0 0 0 999px rgba(240,184,60,.4) inset}100%{box-shadow:0 4px 0 var(--line)}}
+@media (prefers-reduced-motion: reduce){.flash,.rad{animation:none}}
+#bcv{display:block;width:100%;max-width:300px;margin:0 auto 6px;image-rendering:pixelated;border:3px solid var(--line);border-radius:6px;background:#2b2230;aspect-ratio:5/3}
+.vice{font-size:13px;color:var(--muted);text-align:center;margin:0 0 8px}
+.q{font-weight:800;font-size:18px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:700}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);color:#fff}
+.scroll{border:3px double var(--line);border-radius:6px;padding:10px 12px;margin-top:10px;background:var(--panel);font-family:Georgia,"Times New Roman",serif}
+.scroll .hd{font-weight:800;font-size:19px;margin:0 0 4px}
+table.lb{width:100%;border-collapse:collapse}
+table.lb th,table.lb td{padding:6px 4px;border-bottom:1px dashed var(--muted);text-align:left}
+.stat{display:flex;justify-content:space-between;border-bottom:1px dashed var(--muted);padding:5px 0}
+.pl{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--muted);padding:6px 0}
+.pl .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
+.pl .nm{font-weight:800}
+.pl .st{margin-left:auto;color:var(--muted);font-size:14px;text-align:right}
+</style>
+</head>
+<body>
+<section class="scr" id="s-load">
+  <div class="title"><h1>Muamalat Dragon Quest</h1><p class="muted">Loading the trade realm…</p></div>
+  <div class="bar"><i id="loadBar"></i></div>
+</section>
+
+<section class="scr" id="s-menu" hidden>
+  <div class="title"><h1>Muamalat Dragon Quest</h1><p class="muted">A pixel adventure about sale-based contracts</p></div>
+  <div class="card">
+    <p style="margin:0 0 8px"><span class="chip" id="netChip">Connecting…</span></p>
+    <h2>The quest</h2>
+    <p style="margin:0">Join the shared island lobby, meet other players, then start your own quest. Fifteen dragons guard the trade realm. Each one asks a question about Bay’ and sale contracts. Answer correctly to defeat it. You have 3 lives. Defeat all 15 dragons to win.</p>
+    <h3 style="margin-top:12px">Learning goals</h3>
+    <ul class="obj">
+      <li>Identify the definitions and characteristics of Musawamah, Murabahah, Istisna’, Salam and Sarf.</li>
+      <li>Apply each contract to a real-life situation.</li>
+      <li>Tell look-alike contracts apart, such as Musawamah vs Murabahah and Salam vs Istisna’.</li>
+    </ul>
+    <div class="row"><button class="btn" id="playBtn">Play</button><button class="btn alt" id="lbBtn">Leaderboard</button><button class="btn alt" id="howBtn">How to play</button></div>
+  </div>
+  <div class="card">
+    <h3>Music and sound</h3>
+    <div class="vol"><button class="btn alt mbtn" type="button">♪ Music: on</button><label>Music <input type="range" class="vrange" min="0" max="100" value="50" aria-label="Music volume"></label><label>Effects <input type="range" class="srange" min="0" max="100" value="60" aria-label="Effects volume"></label></div>
+    <p class="muted" style="margin:6px 0 0;font-size:13px">Music starts after your first tap or click.</p>
+  </div>
+  <div class="card" id="how" hidden>
+    <h3>How to play</h3>
+    <ul class="obj">
+      <li>Walk with WASD or the arrow keys, or the on-screen pad on a phone.</li>
+      <li>In the lobby you can see other players and their names. Press 1 to 4 to wave or say something, and press E at the fountain.</li>
+      <li>Press E at the Quest Board to begin your own dragon quest. Other players cannot affect your questions, lives or score.</li>
+      <li>Stand close to a dragon and press E (or A) to read its question. Accept, or decline with no penalty.</li>
+      <li>Right answer: +100 points and the dragon is defeated. Wrong answer: lose 1 life, and the dragon rests for 8 seconds.</li>
+      <li>Press Esc or the pause button to pause.</li>
+    </ul>
+  </div>
+  <p class="muted" style="text-align:center;font-size:13px">Based on course notes: Chapter 11, Exchange-Based Contract: Sale Contracts.</p>
+</section>
+
+<section class="scr" id="s-char" hidden>
+  <h2>Choose your traveller</h2>
+  <div class="card">
+    <div class="chars" id="chars" role="group" aria-label="Character"></div>
+    <label class="f" for="styleSel">Style</label>
+    <select id="styleSel"></select>
+    <label class="f">Robe colour</label>
+    <div class="sw" id="sw" role="group" aria-label="Robe colour"></div>
+    <label class="f" for="nameIn">Your username</label>
+    <input type="text" id="nameIn" maxlength="14" placeholder="Musafir" autocomplete="off">
+    <div class="row"><button class="btn" id="startBtn">Enter the island lobby</button><button class="btn alt" id="backBtn">Back</button></div>
+  </div>
+</section>
+
+<section id="s-game" hidden>
+  <div id="hud" class="lobby">
+    <span class="tag" id="hName"></span>
+    <span class="tag" id="hOnline">Online: 1</span>
+    <span class="tag q" id="hProg">0/15</span>
+    <span class="tag q" id="hTime">00:00</span>
+    <span class="tag q" id="hLives"></span>
+    <span class="tag q" id="hScore">0 pts</span>
+    <span class="sp"></span>
+    <button id="hMus" aria-label="Toggle music">♪</button>
+    <input type="range" class="vrange" id="hVol" min="0" max="100" value="50" aria-label="Music volume">
+    <button id="plBtn">Players</button>
+    <button id="pauseBtn" aria-label="Pause">II</button>
+  </div>
+  <div class="wrap">
+    <canvas id="cv" width="256" height="192" aria-label="Pixel map of the island. Use WASD or arrow keys to walk and E to interact."></canvas>
+    <div id="prompt" hidden></div>
+    <div id="netNote" hidden></div>
+  </div>
+  <div class="pad">
+    <div class="dpad" id="dpad">
+      <span></span><button data-k="up" aria-label="Walk up">▲</button><span></span>
+      <button data-k="left" aria-label="Walk left">◀</button><span></span><button data-k="right" aria-label="Walk right">▶</button>
+      <span></span><button data-k="down" aria-label="Walk down">▼</button><span></span>
+    </div>
+    <div><button class="ebtn" id="emBtn">Emote</button><button class="abtn" id="aBtn" aria-label="Interact">A</button></div>
+  </div>
+</section>
+
+<section class="scr" id="s-lb" hidden>
+  <h2>Leaderboard</h2>
+  <div class="card"><p class="muted" style="margin:0 0 8px;font-size:14px">Top quest runs from all players.</p><div id="lbBody"></div>
+  <div class="row"><button class="btn" id="lbBack">Back</button></div></div>
+</section>
+
+<section class="scr" id="s-end" hidden>
+  <div class="card">
+    <h2 id="endTitle"></h2><p id="endMsg" style="margin:0 0 8px"></p>
+    <div id="endStats"></div>
+    <div class="row"><button class="btn" id="toLobby">Back to island lobby</button><button class="btn alt" id="againBtn">Play quest again</button><button class="btn alt" id="endLb">Leaderboard</button></div>
+  </div>
+</section>
+
+<div class="ov" id="battle" hidden role="dialog" aria-modal="true" aria-label="Dragon challenge">
+  <div class="card" id="bcard">
+    <canvas id="bcv" width="150" height="90" aria-hidden="true"></canvas>
+    <h3 id="bTitle" style="text-align:center;margin:0"></h3>
+    <p class="vice" id="bVice"></p>
+    <p class="q" id="bQ"></p>
+    <div class="opts" id="bOpts"></div>
+    <div class="scroll" id="bFb" hidden aria-live="polite"></div>
+    <div class="row" id="bRow"></div>
+  </div>
+</div>
+
+<div class="ov" id="board" hidden role="dialog" aria-modal="true" aria-label="Quest Board">
+  <div class="card" id="boardCard"></div>
+</div>
+
+<div class="ov" id="players" hidden role="dialog" aria-modal="true" aria-label="Players online">
+  <div class="card"><h2 id="plTitle">Players online</h2><div id="plBody"></div><div class="row"><button class="btn" id="plClose">Close</button></div></div>
+</div>
+
+<div class="ov" id="pause" hidden role="dialog" aria-modal="true" aria-label="Paused">
+  <div class="card"><h2>Paused</h2>
+    <div class="vol"><button class="btn alt mbtn" type="button">♪ Music: on</button><label>Music <input type="range" class="vrange" min="0" max="100" value="50" aria-label="Music volume"></label><label>Effects <input type="range" class="srange" min="0" max="100" value="60" aria-label="Effects volume"></label></div>
+    <div class="row"><button class="btn" id="resumeBtn">Resume</button><button class="btn alt" id="pLobby">Return to lobby</button><button class="btn alt" id="quitBtn">Quit to menu</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ================= DATA ================= */
+var Q=[
+{th:"Bay’ al-Musawamah",q:"What is Bay’ al-Musawamah?",c:"A sale where the seller and buyer agree the price by negotiation, without disclosing the original cost of the goods.",w:["A sale where the seller states his cost and adds an agreed profit margin.","A sale where the full price is paid now and the goods are delivered later."],e:"Musawamah is a sale where the price is set by bargaining and the seller’s original cost is not disclosed. It is the most common form of sale in daily trade. Cost disclosure is not required."},
+{th:"Bay’ al-Murabahah",q:"What is Bay’ al-Murabahah?",c:"A sale where the seller discloses the original cost of the goods and adds an agreed profit margin.",w:["A sale where the price is negotiated and the cost stays hidden.","A sale of goods that will be manufactured to the buyer’s specifications."],e:"Murabahah is a cost-plus sale. Cost disclosure is mandatory, and the profit must be fixed and known."},
+{th:"Bay’ al-Istisna’",q:"What is Bay’ al-Istisna’?",c:"A sale involving the manufacture or construction of goods according to specifications agreed by the buyer and seller.",w:["A sale where the buyer pays the full price in advance for crops delivered later.","An exchange of one currency for another on the spot."],e:"Istisna’ is a contract of manufacture. The item need not exist at the time of contract, the specifications are agreed, and delivery is at a future date."},
+{th:"Bay’ al-Salam",q:"What is Bay’ al-Salam?",c:"A sale where the buyer pays the full price in advance and the goods are delivered at an agreed future date.",w:["A sale where payment is flexible and the goods are made to order.","A sale where the goods are handed over now and the price is paid later."],e:"In Salam the price is paid in full at the time of contract and the goods are delivered later. Payment must not be delayed."},
+{th:"Bay’ al-Sarf",q:"What is Bay’ al-Sarf?",c:"A contract to exchange one currency for another, or monetary items, subject to specific Shariah requirements.",w:["A sale of manufactured goods with flexible payment.","A sale of crops paid for in advance."],e:"Bay’ al-Sarf is the exchange of money for money, such as RM for USD, or gold for gold. It has special rules: immediate exchange (taqabud) and equality when the same type is exchanged."},
+{th:"Musawamah scenario",q:"A customer buys a second-hand car from a dealer. They agree on a price without disclosing the dealer’s original purchase cost. Which contract applies?",c:"Bay’ al-Musawamah",w:["Bay’ al-Murabahah","Bay’ al-Istisna’"],e:"The price came from bargaining and the dealer did not reveal his cost. That is Musawamah. Murabahah would need the cost and profit disclosed."},
+{th:"Murabahah scenario",q:"A bank buys a house for RM300,000 and sells it to a customer for RM350,000, disclosing the original cost and the profit margin. Which contract is applied?",c:"Bay’ al-Murabahah",w:["Bay’ al-Musawamah","Bay’ al-Salam"],e:"Cost (RM300,000) and profit (RM50,000) are disclosed, so it is Murabahah. The bank must also own the asset first before selling it to the customer."},
+{th:"Istisna’ scenario",q:"A construction company agrees to build a house to a customer’s specifications, with an agreed price and delivery arrangement. Which contract is suitable?",c:"Bay’ al-Istisna’",w:["Bay’ al-Salam","Bay’ al-Sarf"],e:"A house built to the customer’s specifications is a manufacture or construction contract, which is Istisna’. Payment can be flexible, and delivery is in the future."},
+{th:"Salam scenario",q:"A farmer receives advance payment from a buyer for a specified quantity and quality of rice to be delivered in the future. Which contract applies?",c:"Bay’ al-Salam",w:["Bay’ al-Istisna’","Bay’ al-Murabahah"],e:"Rice is a standard, fungible good. Full payment in advance with future delivery is Salam, which is common in agriculture."},
+{th:"Sarf scenario",q:"A customer exchanges Malaysian Ringgit for US Dollars at a money changer. Which contract governs this transaction?",c:"Bay’ al-Sarf",w:["Bay’ al-Musawamah","Bay’ al-Salam"],e:"Exchanging one currency for another is Bay’ al-Sarf. Both sides must exchange on the spot."},
+{th:"Musawamah vs Murabahah",q:"What is the difference between Bay’ al-Musawamah and Bay’ al-Murabahah?",c:"In Musawamah the seller need not disclose his cost and the price is negotiated. In Murabahah the seller must disclose the cost and the agreed profit.",w:["In Musawamah the seller must disclose the cost and profit. In Murabahah the price is only bargained.","Musawamah is paid in advance for later delivery. Murabahah is for manufactured goods."],e:"Both use the same pillars as a general sale. The difference is cost disclosure: not required in Musawamah, mandatory in Murabahah, which also has a very high level of transparency."},
+{th:"Salam requirements",q:"What are the Shariah requirements in Bay’ al-Salam?",c:"Full advance payment, clearly specified quantity and quality, and an agreed delivery date and place.",w:["Payment may wait until delivery, as long as the goods are described.","The goods must be custom-made and need not be specified until they are finished."],e:"Salam needs full payment at contract time, clear quantity, quality and type, a stated delivery date and place, and goods commonly available in the market. Goods cannot be gold, silver or currency."},
+{th:"Istisna’ in construction",q:"Why is Bay’ al-Istisna’ suitable for construction projects?",c:"It allows buildings to be built to agreed specifications, with flexible payment arrangements.",w:["Because the full price must be paid in advance.","Because the building must already exist when the contract is signed."],e:"The item need not exist at contract time. Payment can be in advance, in instalments or on completion. This is why Istisna’ is used for houses, infrastructure and equipment."},
+{th:"Delayed Sarf",q:"What happens if the exchange of currencies in Bay’ al-Sarf is delayed?",c:"The transaction may become invalid and lead to Riba al-Nasi’ah, because Sarf requires immediate exchange or possession (taqabud).",w:["Nothing changes, as long as both amounts are equal.","The seller may add a small fee for the delay."],e:"The hadith says gold for gold, silver for silver, equal and hand to hand (Sahih Muslim). A delay or a credit exchange of currency creates riba."},
+{th:"Gatekeeper: Salam vs Istisna’",q:"What are the differences between Bay’ al-Salam and Bay’ al-Istisna’ in payment and delivery?",c:"Salam needs full advance payment for future delivery of standardised goods. Istisna’ allows flexible payment and covers goods made to the buyer’s specifications.",w:["Salam allows flexible payment. Istisna’ needs full advance payment.","Both need full advance payment, but Salam goods are made to order."],e:"Payment: Salam is full upfront, Istisna’ is flexible. Goods: Salam is fungible and standardised, Istisna’ is custom-made. Delivery is in the future for both. Salam is common in agriculture, Istisna’ in manufacturing and construction."}
+];
+var DR=[
+{n:"Ghabn the Haggler",v:"Ghabn (unfair pricing)",x:10,y:24,pal:0},
+{n:"Tadlis the Veil Drake",v:"Tadlis (deception)",x:18,y:18,pal:0},
+{n:"Jahalah the Fog Serpent",v:"Jahalah (vagueness)",x:7,y:36,pal:0},
+{n:"Gharar the Mirage Serpent",v:"Gharar (uncertainty)",x:16,y:42,pal:0},
+{n:"Riba the Coin-Eater",v:"Riba (usury)",x:20,y:30,pal:0},
+{n:"Najasy the Decoy Drake",v:"Najasy (fake bidding)",x:30,y:8,pal:2},
+{n:"Ihtikar the Hoard Dragon",v:"Ihtikar (hoarding)",x:42,y:40,pal:1},
+{n:"Ghishsh the Dust Wyrm",v:"Ghishsh (fraud)",x:42,y:32,pal:1},
+{n:"Maisir the Dice Wyrm",v:"Maisir (gambling)",x:48,y:40,pal:1},
+{n:"Ikrah the Chain Drake",v:"Ikrah (coercion)",x:56,y:34,pal:1},
+{n:"Tatfif the Short-Weight Dragon",v:"Tatfif (cheating in measure)",x:46,y:10,pal:3},
+{n:"Taghrir the Ash Serpent",v:"Taghrir (misleading)",x:58,y:8,pal:3},
+{n:"Ghalaa the Ember Dragon",v:"Ghalaa (price gouging)",x:52,y:18,pal:3},
+{n:"Nasi’ah the Delay Wyrm",v:"Nasi’ah (riba of delay)",x:60,y:20,pal:3},
+{n:"Al-Mizan Breaker, the Gatekeeper",v:"The scales of justice",x:53,y:3,pal:4,boss:true}
+];
+var PAL=[{b:"#c9922b",l:"#f0d27a",w:"#e0b24a",h:"#6b4a1e",e:"#c0392b"},{b:"#c9763a",l:"#ecc58a",w:"#dc9a5a",h:"#5a3416",e:"#2b7bbf"},{b:"#2f8f9a",l:"#9bd8d6",w:"#4fb3b8",h:"#1b4d57",e:"#f0d27a"},{b:"#4a4548",l:"#8b7b72",w:"#6a2f2f",h:"#2a2022",e:"#ff5a3c"},{b:"#a4262c",l:"#e8b34a",w:"#6b1a1f",h:"#e8b34a",e:"#ffe27a"}];
+var ARCH=[
+ {n:"Al-Musafir",styles:["Turban","Kufi cap"],type:"m"},
+ {n:"Al-Musafirah",styles:["Hijab","Hijab with face veil (niqab)"],type:"f"},
+ {n:"Traveller",styles:["Hooded cloak","Hood with scarf"],type:"n"}
+];
+var ROBES=["#1f8a58","#1f4f8f","#d79a1c","#a4262c"];
+var EMOTES=["","Salam!","Thanks!","Nice!","Let’s go!","Splash!"];
+
+/* ================= STATE ================= */
+var TS=16,MW=64,MH=48,VW=256,VH=192,WW=MW*TS,WH=MH*TS,START={x:14,y:30};
+var $=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var cv=$("cv"),ctx=cv.getContext("2d"),bcv=$("bcv"),bctx=bcv.getContext("2d");
+var tiles=new Uint8Array(MW*MH),solid=new Uint8Array(MW*MH),dsolid=new Uint8Array(MW*MH),decor=[],lanterns=[],mm=null,dragons=[];
+var OBJS=[{id:"board",x:16,y:30,w:1,h:1,label:"the Quest Board"},{id:"fountain",x:12,y:31,w:2,h:2,label:"the fountain"}];
+var me={arch:0,style:0,robe:ROBES[0],name:"Musafir"};
+var P={x:START.x*TS+8,y:START.y*TS+8,dir:0,mv:false};
+var state="load",mode="lobby",joined=false,keys={},target=null,lastTs=0,clock=0,elapsed=0,motes=[],drops=[];
+var G={score:0,lives:3,def:0,right:0,wrong:0};
+var bt=null,emoteId=0,emoteT=0,emIdx=0;
+
+function hs(x,y,s){var h=Math.imul(x+1,374761393)^Math.imul(y+7,668265263)^Math.imul(s+13,2147483647);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function xr(y){return 32+7*Math.sin(y/6)}
+function ci(v,a,b){v=Math.round(+v);if(!(v>=a))return a;return v>b?b:v}
+
+/* ================= AUDIO: sound effects + Arabic-style theme ================= */
+var AC=null,sfxG=null,musG=null,noiseBuf=null,musOn=true,musVol=.5,sfxVol=.6,mTimer=null,mNext=0,mStep=0;
+function ensureAC(){
+  if(AC)return AC;
+  try{
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    sfxG=AC.createGain();sfxG.gain.value=sfxVol*sfxVol;sfxG.connect(AC.destination);
+    musG=AC.createGain();musG.gain.value=0;musG.connect(AC.destination);
+    var nb=AC.createBuffer(1,Math.floor(AC.sampleRate*.3),AC.sampleRate),d=nb.getChannelData(0);
+    for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;noiseBuf=nb;
+  }catch(e){AC=null}
+  return AC;
+}
+function tone(f,d,type,vol,delay){
+  if(!ensureAC()||sfxVol<=0)return;
+  try{var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);
+    o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(sfxG);o.start(t);o.stop(t+d)}catch(e){}
+}
+var sfx={
+  ok:function(){tone(660,.14,"sine",.14,0);tone(880,.14,"sine",.14,.1);tone(1320,.28,"sine",.14,.2)},
+  bad:function(){tone(110,.35,"square",.14,0);tone(80,.35,"square",.12,.12)},
+  open:function(){tone(440,.1,"triangle",.12,0);tone(587,.14,"triangle",.12,.08)},
+  win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.3,"triangle",.14,i*.16)})},
+  lose:function(){[392,330,262,196].forEach(function(f,i){tone(f,.35,"sawtooth",.1,i*.2)})},
+  pop:function(){tone(880,.08,"sine",.1,0);tone(1175,.1,"sine",.08,.05)},
+  splash:function(){tone(500,.08,"sine",.08,0);tone(700,.1,"sine",.07,.06);tone(420,.12,"sine",.06,.12)}
+};
+/* Hijaz maqam on D: D Eb F# G A Bb C D. 64 eighth-note steps, 104 bpm. */
+var NF=[293.66,311.13,369.99,392.00,440.00,466.16,523.25,587.33,622.25,739.99,783.99];
+var MEL=[4,-1,-1,4,5,4,3,-1, 2,-1,1,-1,0,-1,-1,-1, 0,1,2,3,4,-1,3,2, 1,-1,0,-1,-1,-1,-1,-1,
+         7,-1,6,5,4,-1,5,6, 7,-1,8,-1,9,-1,8,7, 6,5,4,3,2,3,4,-1, 1,-1,0,-1,-1,-1,-1,-1];
+var ROOT=[146.83,146.83,155.56,146.83,130.81,146.83,155.56,146.83],ST=60/104/2;
+var PERC=["D","T",null,"T","D","g","T",null];
+function musLevel(){if(musG)musG.gain.setTargetAtTime(musOn?musVol*musVol*.9:0,AC.currentTime,.08)}
+function ney(f,t,dur){
+  var o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),fl=AC.createBiquadFilter(),g=AC.createGain();
+  o.type="sine";o.frequency.value=f;l.frequency.value=5.2;lg.gain.value=3;l.connect(lg);lg.connect(o.frequency);
+  fl.type="lowpass";fl.frequency.value=2600;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.14,t+.07);g.gain.setValueAtTime(.12,t+dur*.6);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(fl);fl.connect(g);g.connect(musG);o.start(t);l.start(t);o.stop(t+dur+.05);l.stop(t+dur+.05);
+}
+function oud(f,t){
+  var o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();
+  o.type="sawtooth";o.frequency.value=f;fl.type="lowpass";fl.frequency.value=950;fl.Q.value=1.5;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.17,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+  o.connect(fl);fl.connect(g);g.connect(musG);o.start(t);o.stop(t+.55);
+}
+function dum(t){
+  var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(52,t+.14);
+  g.gain.setValueAtTime(.38,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g);g.connect(musG);o.start(t);o.stop(t+.26);
+}
+function tak(t,v){
+  var s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;fl.type="bandpass";fl.frequency.value=2900;fl.Q.value=1.2;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);s.connect(fl);fl.connect(g);g.connect(musG);s.start(t);s.stop(t+.09);
+}
+function playStep(s,t){
+  var b=Math.floor(s/8),k=s%8,n=MEL[s],r=ROOT[b];
+  if(n>=0){var rests=0;while(rests<3&&MEL[(s+1+rests)%64]<0)rests++;ney(NF[n],t,ST*(1+rests*.85));}
+  if(k===0)oud(r,t);else if(k===2)oud(r*1.5,t);else if(k===3)oud(r*2,t);else if(k===4)oud(r,t);else if(k===6)oud(r*1.5,t);
+  var p=PERC[k];if(p==="D")dum(t);else if(p==="T")tak(t,.1);else if(p==="g")tak(t,.04);
+}
+function sched(){
+  if(!AC)return;
+  if(mNext<AC.currentTime-1)mNext=AC.currentTime+.1;
+  while(mNext<AC.currentTime+.5){playStep(mStep%64,mNext);mNext+=ST;mStep++}
+}
+function musicStart(){
+  if(!ensureAC())return;
+  if(AC.state==="suspended")AC.resume();
+  if(!mTimer){
+    [[73.42,.06],[110,.035]].forEach(function(d){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=d[0];g.gain.value=d[1];o.connect(g);g.connect(musG);o.start()});
+    mNext=AC.currentTime+.15;mStep=0;mTimer=setInterval(sched,100);
+  }
+  musLevel();
+}
+function syncAudioUI(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vrange"),function(r){r.value=Math.round(musVol*100)});
+  Array.prototype.forEach.call(document.querySelectorAll(".srange"),function(r){r.value=Math.round(sfxVol*100)});
+  Array.prototype.forEach.call(document.querySelectorAll(".mbtn"),function(b){b.textContent="♪ Music: "+(musOn?"on":"off")});
+  $("hMus").textContent=musOn?"♪":"×";
+}
+Array.prototype.forEach.call(document.querySelectorAll(".vrange"),function(r){r.addEventListener("input",function(){musVol=r.value/100;if(musVol>0&&!musOn)musOn=true;musicStart();musLevel();syncAudioUI()})});
+Array.prototype.forEach.call(document.querySelectorAll(".srange"),function(r){r.addEventListener("input",function(){sfxVol=r.value/100;if(sfxG)sfxG.gain.value=sfxVol*sfxVol;syncAudioUI();sfx.pop()})});
+Array.prototype.forEach.call(document.querySelectorAll(".mbtn"),function(b){b.addEventListener("click",toggleMusic)});
+function toggleMusic(){musOn=!musOn;musicStart();musLevel();syncAudioUI()}
+$("hMus").onclick=toggleMusic;
+window.addEventListener("pointerdown",function f(){musicStart();window.removeEventListener("pointerdown",f)});
+window.addEventListener("keydown",function f(){musicStart();window.removeEventListener("keydown",f)});
+
+/* ================= ONLINE LOBBY (Firebase Realtime Database) ================= */
+/* Step 1: Create a free Firebase project -> Realtime Database -> Start in test mode.
+   Step 2: Paste your databaseURL below (e.g. "https://my-game-default-rtdb.firebaseio.com").
+   Note: When empty, the game still syncs across tabs in the same browser using BroadcastChannel! */
+var FIREBASE_DB_URL = "https://muamalat-dragon-quest-default-rtdb.asia-southeast1.firebasedatabase.app";
+var myPeerId = "p_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+var netMode = "none", room = null, fbRef = null, fbLbRef = null, globalLb = [], bc = null, peerMap = {}, remote = {}, lastSent = {}, sendT = 0;
+
+function netInit(){
+  if (FIREBASE_DB_URL && FIREBASE_DB_URL.indexOf("https://") === 0) {
+    loadFirebase();
+  } else if (typeof BroadcastChannel !== "undefined") {
+    initBroadcast();
+  } else {
+    netMode = "offline"; netUI();
+  }
+}
+
+function loadFirebase(){
+  netMode = "connecting"; netUI();
+  var s1 = document.createElement("script");
+  s1.src = "https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js";
+  s1.onload = function(){
+    var s2 = document.createElement("script");
+    s2.src = "https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js";
+    s2.onload = function(){
+      try {
+        var app = firebase.apps.length ? firebase.app() : firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
+        var db = firebase.database(app);
+        fbRef = db.ref("muamalat_lobby/players");
+        fbLbRef = db.ref("muamalat_lobby/leaderboard");
+        room = { connected: function(){ return netMode === "firebase"; } };
+        db.ref(".info/connected").on("value", function(snap){
+          netMode = snap.val() ? "firebase" : "connecting";
+          if (snap.val() && joined) {
+            fbRef.child(myPeerId).onDisconnect().remove();
+            pub(true);
+          }
+          netUI();
+        });
+        fbRef.on("value", function(snap){
+          var val = snap.val() || {}, now = Date.now();
+          peerMap = {};
+          Object.keys(val).forEach(function(id){
+            if (id === myPeerId) return;
+            var p = val[id];
+            if (p && typeof p.nm === "string" && p.nm.length > 0 && (!p.ts || now - p.ts < 60000)) {
+              peerMap[id] = p;
+            }
+          });
+          netUI();
+        });
+        fbLbRef.orderByChild("s").limitToLast(20).on("value", function(snap){
+          var val = snap.val() || {}, arr = [];
+          Object.keys(val).forEach(function(k){ arr.push(val[k]); });
+          arr.sort(function(a, b){ return b.s - a.s || a.t - b.t; });
+          globalLb = arr.slice(0, 10);
+          if (!$("s-lb").hidden) showLb();
+        });
+      } catch(e) {
+        netMode = "offline"; room = null; netUI();
+      }
+    };
+    s2.onerror = function(){ netMode = "offline"; room = null; netUI(); };
+    document.head.appendChild(s2);
+  };
+  s1.onerror = function(){ netMode = "offline"; room = null; netUI(); };
+  document.head.appendChild(s1);
+}
+
+function initBroadcast(){
+  bc = new BroadcastChannel("muamalat-dragon-quest-lobby");
+  netMode = "local";
+  room = { connected: function(){ return true; } };
+  bc.onmessage = function(ev){
+    var m = ev.data;
+    if (!m || m.id === myPeerId) return;
+    if (m.type === "leave") { delete peerMap[m.id]; }
+    else if (m.type === "presence" && m.data && m.data.nm) {
+      m.data.ts = Date.now();
+      peerMap[m.id] = m.data;
+      if (joined && m.reply) bc.postMessage({ type: "presence", id: myPeerId, data: currentPayload(), reply: false });
+    }
+    netUI();
+  };
+  setInterval(function(){
+    var now = Date.now(), ch = false;
+    Object.keys(peerMap).forEach(function(id){
+      if (now - (peerMap[id].ts || 0) > 15000) { delete peerMap[id]; ch = true; }
+    });
+    if (ch) netUI();
+  }, 4000);
+  window.addEventListener("beforeunload", leaveIsland);
+  netUI();
+}
+
+function currentPayload(){
+  return {
+    nm: me.name, ar: me.arch, st: me.style, rb: ROBES.indexOf(me.robe),
+    x: Math.round(P.x), y: Math.round(P.y), d: P.dir, mv: P.mv ? 1 : 0,
+    md: modeCode(), df: G.def, sc: G.score, em: emoteId, et: emoteT, ts: Date.now()
+  };
+}
+
+function others(){
+  return Object.keys(peerMap).map(function(id){ return { peer: id, presence: peerMap[id] }; });
+}
+function onlineN(){ return others().length + (joined ? 1 : 0); }
+
+function netUI(){
+  var t, n = onlineN();
+  if (netMode === "firebase") {
+    t = "Online: " + n + " player" + (n === 1 ? "" : "s") + (joined ? " on the island" : " on the island now");
+  } else if (netMode === "connecting") {
+    t = "Connecting to the island…";
+  } else if (netMode === "local") {
+    t = "Local tab lobby (" + n + " open) — add Firebase URL for online play";
+  } else {
+    t = "Offline: playing solo";
+  }
+  $("netChip").textContent = t;
+  $("hOnline").textContent = (netMode === "firebase" || netMode === "local") ? ("Online: " + n) : "Solo";
+  var nn = $("netNote");
+  if (joined && netMode === "offline") { nn.hidden = false; nn.textContent = "Solo mode"; }
+  else if (joined && netMode === "local") { nn.hidden = false; nn.textContent = "Local multi-tab mode"; }
+  else nn.hidden = true;
+  if (!$("players").hidden) renderPlayers();
+}
+
+function modeCode(){ return state === "battle" ? 2 : (mode === "quest" ? 1 : 0); }
+
+function pub(force){
+  if (!joined) return;
+  var now = performance.now();
+  if (!force && now - sendT < 110) return;
+  var q = currentPayload(), ch = false;
+  for (var k in q) { if (k !== "ts" && lastSent[k] !== q[k]) { ch = true; break; } }
+  if (!ch && !force) return;
+  sendT = now;
+  for (var k2 in q) lastSent[k2] = q[k2];
+  if (netMode === "firebase" && fbRef) {
+    fbRef.child(myPeerId).set(q).catch(function(){});
+  } else if (netMode === "local" && bc) {
+    bc.postMessage({ type: "presence", id: myPeerId, data: q, reply: !!force });
+  }
+}
+
+function leaveIsland(){
+  joined = false;
+  if (netMode === "firebase" && fbRef) { fbRef.child(myPeerId).remove().catch(function(){}); }
+  if (netMode === "local" && bc) { bc.postMessage({ type: "leave", id: myPeerId }); }
+  lastSent = {}; peerMap = {}; remote = {}; netUI();
+}
+
+function syncRemote(dt){
+  var seen = {}, nowp = performance.now();
+  others().forEach(function(p){
+    var q = p.presence, id = p.peer; seen[id] = 1;
+    var r = remote[id] || (remote[id] = { x: ci(q.x, 0, WW), y: ci(q.y, 0, WH), lastEt: 0, em: 0, eu: 0 });
+    r.tx = ci(q.x, 0, WW); r.ty = ci(q.y, 0, WH);
+    r.nm = String(q.nm).slice(0, 14); r.ar = ci(q.ar, 0, 2); r.st = ci(q.st, 0, 1); r.rb = ci(q.rb, 0, 3);
+    r.d = ci(q.d, 0, 3); r.mv = q.mv ? 1 : 0; r.md = ci(q.md, 0, 2); r.df = ci(q.df, 0, 15); r.sc = ci(q.sc, 0, 1500);
+    if (q.et !== r.lastEt) { r.lastEt = q.et; if (q.em) { r.em = ci(q.em, 1, 5); r.eu = nowp + 3500; } }
+  });
+  for (var id in remote) { if (!seen[id]) delete remote[id]; }
+  for (var id2 in remote) {
+    var r2 = remote[id2], k = Math.min(1, dt * 10);
+    r2.x += (r2.tx - r2.x) * k; r2.y += (r2.ty - r2.y) * k;
+  }
+}
+
+function renderPlayers(){
+  var b = $("plBody"); b.innerHTML = "";
+  var list = [];
+  if (joined) list.push({ nm: me.name + " (you)", ar: me.arch, md: modeCode(), df: G.def, sc: G.score });
+  others().forEach(function(p){
+    var q = p.presence;
+    list.push({ nm: String(q.nm).slice(0, 14), ar: ci(q.ar, 0, 2), md: ci(q.md, 0, 2), df: ci(q.df, 0, 15), sc: ci(q.sc, 0, 1500) });
+  });
+  $("plTitle").textContent = "Players online: " + list.length;
+  if (!list.length) { b.appendChild(el("p", null, "No one else is on the island right now.")); return; }
+  var col = ["#2fae74", "#f0b83c", "#e0505a"], txt = ["In the lobby", "Questing", "In a dragon battle"];
+  list.forEach(function(p){
+    var d = el("div", "pl"), dot = el("span", "dot"); dot.style.background = col[p.md]; d.appendChild(dot);
+    d.appendChild(el("span", "nm", p.nm)); d.appendChild(el("span", "muted", "· " + ARCH[p.ar].n));
+    d.appendChild(el("span", "st", txt[p.md] + (p.md > 0 ? ": " + p.df + "/15 · " + p.sc + " pts" : "")));
+    b.appendChild(d);
+  });
+}
+
+/* ================= WORLD ================= */
+function build(){
+  var x,y,i;
+  for(y=0;y<MH;y++)for(x=0;x<MW;x++){
+    var t=1,dr=Math.abs(x+.5-xr(y+.5));
+    if(Math.pow((x-54)/14,2)+Math.pow((y-12)/11,2)<1)t=4;
+    if(Math.hypot(x-START.x,y-START.y)<9+hs(x,y,9)*1.2)t=2;
+    if(Math.hypot(x-8,y-8)<5)t=6;
+    if(dr<1.6||Math.hypot(x-8,y-8)<2.6){t=0}
+    if(dr<2.7&&((y>=14&&y<=15)||(y>=34&&y<=35)))t=5;
+    tiles[y*MW+x]=t;solid[y*MW+x]=t===0?1:0;
+  }
+  dragons=DR.map(function(d,idx){var s=d.boss?3:2;return {i:idx,n:d.n,v:d.v,x:d.x,y:d.y,s:s,pal:PAL[d.pal],boss:!!d.boss,alive:true,cool:0}});
+  dragons.forEach(function(d){for(var yy=d.y;yy<d.y+d.s;yy++)for(var xx=d.x;xx<d.x+d.s;xx++){tiles[yy*MW+xx]=(d.pal===PAL[3]||d.pal===PAL[4])?4:(tiles[yy*MW+xx]===2?2:1)}});
+  var bA=[Math.round(xr(34.5)),34],bB=[Math.round(xr(14.5)),14];
+  function line(x0,y0,x1,y1){var dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,er=dx+dy,e2;
+    for(;;){var k=y0*MW+x0;if(x0>=0&&y0>=0&&x0<MW&&y0<MH&&tiles[k]!==0&&tiles[k]!==5&&!solid[k]&&tiles[k]!==2)tiles[k]=3;
+      if(x0===x1&&y0===y1)break;e2=2*er;if(e2>=dy){er+=dy;x0+=sx}if(e2<=dx){er+=dx;y0+=sy}}}
+  dragons.forEach(function(d){
+    var tx=d.x+Math.floor(d.s/2),ty=d.y+d.s,east=d.x+1>xr(d.y+1)+2;
+    if(east){var b=d.y>24?bA:bB;line(START.x,START.y,b[0]-3,b[1]);line(b[0]-3,b[1],b[0]+3,b[1]);line(b[0]+3,b[1],tx,ty)}
+    else line(START.x,START.y,tx,ty);
+  });
+  var stalls=[[9,26],[18,26],[9,34],[18,34],[13,22],[13,38]],cols=["#b3262e","#1f4f8f","#d79a1c","#1f8a58","#b3262e","#1f4f8f"];
+  stalls.forEach(function(s,k){decor.push({t:"stall",x:s[0],y:s[1],c:cols[k]});solid[s[1]*MW+s[0]]=1;solid[s[1]*MW+s[0]+1]=1});
+  decor.push({t:"dome",x:11,y:19});for(y=19;y<21;y++)for(x=11;x<13;x++)solid[y*MW+x]=1;
+  decor.push({t:"dome",x:19,y:21});for(y=21;y<23;y++)for(x=19;x<21;x++)solid[y*MW+x]=1;
+  decor.push({t:"board",x:16,y:30});solid[30*MW+16]=1;
+  decor.push({t:"fountain",x:12,y:31});for(y=31;y<33;y++)for(x=12;x<14;x++)solid[y*MW+x]=1;
+  [[11,28],[17,28],[11,34],[17,33],[14,30]].forEach(function(l){lanterns.push({x:l[0]*TS+8,y:l[1]*TS+8})});
+  for(y=1;y<MH-1;y++)for(x=1;x<MW-1;x++){
+    var k=y*MW+x,t2=tiles[k];if(solid[k]||t2===0||t2===5)continue;
+    if(Math.hypot(x-START.x,y-START.y)<4)continue;
+    var nr=dragons.some(function(d){return x>=d.x-2&&x<=d.x+d.s+1&&y>=d.y-1&&y<=d.y+d.s+2});
+    var r=hs(x,y,2);
+    if(t2===6&&r<.22){decor.push({t:"palm",x:x,y:y});solid[k]=1}
+    else if(t2===1&&!nr&&r<.045){decor.push({t:"palm",x:x,y:y});solid[k]=1}
+    else if((t2===1||t2===4)&&!nr&&r>.97){decor.push({t:"rock",x:x,y:y});solid[k]=1}
+    else if(t2===4&&hs(x,y,4)<.04)decor.push({t:"vent",x:x,y:y});
+    else if(t2===4&&hs(x,y,6)<.03)decor.push({t:"coin",x:x,y:y});
+  }
+  mm=document.createElement("canvas");mm.width=MW;mm.height=MH;var m=mm.getContext("2d");
+  var col=["#2f7fb8","#e2c27a","#c9b48a","#c9954a","#4a3a35","#8a6238","#4f9a52"];
+  for(y=0;y<MH;y++)for(x=0;x<MW;x++){m.fillStyle=col[tiles[y*MW+x]];m.fillRect(x,y,1,1)}
+  for(i=0;i<40;i++)motes.push({x:Math.random()*VW,y:Math.random()*VH,v:4+Math.random()*8,s:Math.random()<.3?2:1});
+  setDragonSolid();
+}
+function setDragonSolid(){
+  dsolid.fill(0);
+  dragons.forEach(function(d){if(!d.alive)return;for(var yy=d.y;yy<d.y+d.s;yy++)for(var xx=d.x;xx<d.x+d.s;xx++)dsolid[yy*MW+xx]=1});
+}
+
+/* ================= DRAWING ================= */
+var OUT="#1b1410";
+function outlined(c,rects,ox,oy){
+  var k,r,offs=[[1,0],[-1,0],[0,1],[0,-1]];c.fillStyle=OUT;
+  for(var o=0;o<4;o++)for(k=0;k<rects.length;k++){r=rects[k];c.fillRect(ox+r[0]+offs[o][0],oy+r[1]+offs[o][1],r[2],r[3])}
+  for(k=0;k<rects.length;k++){r=rects[k];c.fillStyle=r[4];c.fillRect(ox+r[0],oy+r[1],r[2],r[3])}
+}
+function charRects(o,dir,step){
+  var R=[],robe=o.robe,sk="#e8b98a",tr="#e8b34a",leg=step?1:0;
+  R.push([-3,-5+leg,2,5-leg,"#3a2c24"],[1,-5+(1-leg),2,5-(1-leg),"#3a2c24"]);
+  R.push([-4,-12,8,8,robe],[-5,-11,1,5,robe],[4,-11,1,5,robe],[-5,-5,10,2,tr],[-4,-8,8,1,tr]);
+  R.push([-3,-18,6,6,sk]);
+  var a=ARCH[o.arch],st=o.style;
+  if(a.type==="m"){
+    if(st===0){R.push([-4,-21,8,4,"#f4efe0"],[-3,-23,6,2,"#f4efe0"])}else{R.push([-3,-20,6,3,"#f4efe0"])}
+  }else if(a.type==="f"){
+    R.push([-4,-20,8,4,robe],[-4,-17,2,8,robe],[2,-17,2,8,robe],[-4,-12,8,1,tr]);
+    if(st===1&&dir!==1)R.push([-2,-15,4,3,robe]);
+  }else{
+    R.push([-4,-20,8,5,"#7a6a52"],[-4,-16,2,6,"#7a6a52"],[2,-16,2,6,"#7a6a52"]);
+    if(st===1&&dir!==1)R.push([-2,-14,4,2,"#b3262e"]);
+  }
+  if(dir!==1){
+    var vis=!(a.type==="f"&&st===1);
+    if(vis){R.push(dir===0?[-2,-15,1,1,OUT]:(dir===2?[-3,-15,1,1,OUT]:[2,-15,1,1,OUT]));
+      if(dir===0)R.push([1,-15,1,1,OUT])}
+    else{R.push([-2,-16,1,1,OUT],[1,-16,1,1,OUT])}
+  }
+  return R;
+}
+function drawChar(c,x,y,o,dir,step,bob){
+  c.fillStyle="rgba(0,0,0,.25)";c.fillRect(x-5,y-1,10,3);
+  outlined(c,charRects(o,dir,step),x,y-bob);
+}
+function plate(x,y,name,md,you){
+  ctx.font="bold 7px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  var w=Math.ceil(ctx.measureText(name).width)+12,X=Math.round(x-w/2),Y=Math.round(y-37);
+  ctx.fillStyle=you?"rgba(215,154,28,.92)":"rgba(10,10,20,.72)";ctx.fillRect(X,Y,w,10);
+  ctx.fillStyle=["#2fae74","#f0b83c","#e0505a"][md];ctx.fillRect(X+2,Y+3,4,4);
+  ctx.fillStyle=you?"#1b1410":"#ffffff";ctx.fillText(name,Math.round(x)+3,Y+5);
+}
+function bubble(x,y,text){
+  ctx.font="bold 7px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  var w=Math.ceil(ctx.measureText(text).width)+8,X=Math.round(x-w/2),Y=Math.round(y-52);
+  ctx.fillStyle=OUT;ctx.fillRect(X-1,Y-1,w+2,12);ctx.fillStyle="#fff8dc";ctx.fillRect(X,Y,w,10);
+  ctx.fillStyle=OUT;ctx.fillRect(Math.round(x)-1,Y+10,3,2);ctx.fillText(text,Math.round(x),Y+5);
+}
+function dragonRects(d,t){
+  var p=d.pal,br=reduce?0:Math.round(Math.sin(t*2.2)),R=[];
+  R.push([2,18,8,4,p.b],[-2,20,6,3,p.b],[-5,19,4,2,p.b]);
+  R.push([9,2+br,3,10,p.w],[12,0+br,3,12,p.w],[15,3+br,3,9,p.w]);
+  R.push([8,12,18,12,p.b],[10,19,14,5,p.l]);
+  R.push([10,24,4,5,p.b],[21,24,4,5,p.b],[10,28,5,1,p.h],[21,28,5,1,p.h]);
+  R.push([23,8,5,8,p.b],[24,3+br,8,7,p.b],[30,6+br,4,3,p.b],[25,0+br,2,4,p.h],[29,0+br,2,4,p.h],[29,5+br,2,2,p.e],[31,9+br,1,1,"#ffffff"],[33,9+br,1,1,"#ffffff"]);
+  return R;
+}
+function drawDragon(c,d,x,y,t,scale,alpha,xo){
+  c.save();c.globalAlpha=alpha==null?1:alpha;c.translate(Math.round(x+(xo||0)),Math.round(y));c.scale(scale,scale);
+  outlined(c,dragonRects(d,t),0,0);c.restore();
+}
+function drawTile(x,y,cx,cy){
+  var t=tiles[y*MW+x],X=x*TS-cx,Y=y*TS-cy,r=hs(x,y,5);
+  if(t===0||t===5){
+    ctx.fillStyle="#2f7fb8";ctx.fillRect(X,Y,TS,TS);
+    var w=reduce?0:Math.floor(clock*2);if((x*3+y*5+w)%7===0){ctx.fillStyle="#5aa7dd";ctx.fillRect(X+3,Y+6,7,1)}
+    if(t===5){ctx.fillStyle="#8a6238";ctx.fillRect(X,Y,TS,TS);ctx.fillStyle="#6e4b27";ctx.fillRect(X,Y+4,TS,1);ctx.fillRect(X,Y+10,TS,1);ctx.fillRect(X+2,Y,1,TS);ctx.fillRect(X+TS-3,Y,1,TS)}
+  }else if(t===1){
+    ctx.fillStyle="#e2c27a";ctx.fillRect(X,Y,TS,TS);
+    if(r<.35){ctx.fillStyle="#d1ad62";ctx.fillRect(X+Math.floor(r*40)%12,Y+Math.floor(r*90)%12,2,1)}
+    if(r>.86){ctx.fillStyle="#efd493";ctx.fillRect(X+2,Y+7,8,1);ctx.fillRect(X+4,Y+6,4,1)}
+  }else if(t===2){
+    ctx.fillStyle="#cdb98f";ctx.fillRect(X,Y,TS,TS);ctx.fillStyle="#b39c70";ctx.fillRect(X,Y+7,TS,1);ctx.fillRect(X+((y%2)?4:11),Y,1,7);ctx.fillRect(X+((y%2)?11:4),Y+8,1,8);
+  }else if(t===3){
+    ctx.fillStyle="#cf9a52";ctx.fillRect(X,Y,TS,TS);ctx.fillStyle="#b88340";if(r<.5)ctx.fillRect(X+Math.floor(r*40)%12,Y+Math.floor(r*80)%12,2,1);
+  }else if(t===4){
+    ctx.fillStyle="#4d3c37";ctx.fillRect(X,Y,TS,TS);ctx.fillStyle="#2a1f1c";
+    if(r<.5){ctx.fillRect(X+2,Y+3,7,1);ctx.fillRect(X+8,Y+3,1,6);ctx.fillRect(X+8,Y+8,5,1)}
+    if(r>.93){ctx.fillStyle="#c0392b";ctx.fillRect(X+6,Y+6,2,1)}
+  }else{
+    ctx.fillStyle="#4f9a52";ctx.fillRect(X,Y,TS,TS);ctx.fillStyle="#3f8442";ctx.fillRect(X+Math.floor(r*50)%12,Y+Math.floor(r*70)%12,2,2);
+  }
+}
+function drawDecor(o,cx,cy){
+  var X=o.x*TS-cx,Y=o.y*TS-cy;
+  if(o.t==="palm"){
+    ctx.fillStyle="rgba(0,0,0,.2)";ctx.fillRect(X+3,Y+13,10,3);
+    outlined(ctx,[[6,-8,3,22,"#7a5a32"],[4,-12,8,3,"#3f8f4a"],[0,-10,5,3,"#58b04a"],[11,-10,5,3,"#58b04a"],[5,-16,6,4,"#58b04a"],[2,-8,4,2,"#3f8f4a"],[10,-8,4,2,"#3f8f4a"]],X,Y);
+  }else if(o.t==="rock"){outlined(ctx,[[2,8,12,7,"#8f8478"],[4,6,7,3,"#a69b8e"]],X,Y)}
+  else if(o.t==="stall"){outlined(ctx,[[0,2,32,13,"#8a5a2b"],[0,-8,32,8,o.c],[0,-8,4,8,"#f6ecd0"],[8,-8,4,8,"#f6ecd0"],[16,-8,4,8,"#f6ecd0"],[24,-8,4,8,"#f6ecd0"],[4,4,6,4,"#e8b34a"],[16,4,8,4,"#c0392b"]],X,Y)}
+  else if(o.t==="dome"){outlined(ctx,[[0,8,32,24,"#eadcb0"],[4,0,24,9,"#2a6fb0"],[9,-4,14,5,"#2a6fb0"],[14,-8,4,5,"#e8b34a"],[12,18,8,14,"#5a3a22"],[3,14,5,6,"#8fc7e6"],[24,14,5,6,"#8fc7e6"]],X,Y)}
+  else if(o.t==="board"){
+    ctx.fillStyle="rgba(0,0,0,.2)";ctx.fillRect(X+1,Y+14,14,3);
+    outlined(ctx,[[2,-10,2,26,"#6b4a2b"],[12,-10,2,26,"#6b4a2b"],[0,-12,16,14,"#8a5a2b"],[2,-10,12,10,"#f6ecd0"],[7,-8,3,3,"#b3262e"],[3,-5,10,1,"#8a7a5a"],[3,-3,8,1,"#8a7a5a"],[3,-14,10,2,"#e8b34a"]],X,Y);
+  }else if(o.t==="fountain"){
+    ctx.fillStyle="rgba(0,0,0,.2)";ctx.fillRect(X+1,Y+28,30,4);
+    outlined(ctx,[[0,12,32,18,"#cdb98f"],[3,14,26,12,"#4aa3d8"],[13,2,6,16,"#cdb98f"],[11,0,10,3,"#cdb98f"]],X,Y);
+    var w=reduce?0:Math.floor(clock*4)%3;ctx.fillStyle="#bfe6fa";ctx.fillRect(X+7+w*4,Y+17,4,1);ctx.fillRect(X+15,Y+4+w,2,6);ctx.fillRect(X+12,Y+9,2,2);ctx.fillRect(X+18,Y+9,2,2);
+  }else if(o.t==="vent"){
+    ctx.fillStyle="#2a1f1c";ctx.fillRect(X+4,Y+8,8,5);if(!reduce){var s=(clock*10+o.x*7)%20;ctx.fillStyle="rgba(120,110,110,"+(1-s/20)+")";ctx.fillRect(X+6,Y+6-s,4,4)}
+  }else if(o.t==="coin"){ctx.fillStyle="#e8b34a";ctx.fillRect(X+5,Y+8,3,2)}
+}
+function drawCoinPile(d,cx,cy){
+  var X=d.x*TS-cx,Y=d.y*TS-cy,s=d.s*TS;
+  outlined(ctx,[[s/2-8,s-9,16,7,"#e8b34a"],[s/2-5,s-13,10,5,"#f6d36a"],[s/2-2,s-16,4,4,"#ffe9a0"]],X,Y);
+  if(Math.floor(clock*3)%2===0){ctx.fillStyle="#ffffff";ctx.fillRect(X+s/2+4,Y+s-14,2,2)}
+}
+function draw(){
+  ctx.imageSmoothingEnabled=false;
+  var cx=Math.max(0,Math.min(WW-VW,Math.round(P.x-VW/2))),cy=Math.max(0,Math.min(WH-VH,Math.round(P.y-VH/2)));
+  var x0=Math.floor(cx/TS),y0=Math.floor(cy/TS),x,y;
+  for(y=y0;y<=Math.min(MH-1,y0+12);y++)for(x=x0;x<=Math.min(MW-1,x0+16);x++)drawTile(x,y,cx,cy);
+  var list=[],nowp=performance.now();
+  decor.forEach(function(o){if(o.x>=x0-3&&o.x<=x0+18&&o.y>=y0-2&&o.y<=y0+15)list.push({by:(o.t==="stall"||o.t==="board")?(o.y+1)*TS:(o.t==="dome"||o.t==="fountain"?(o.y+2)*TS:o.y*TS+TS),f:function(){drawDecor(o,cx,cy)}})});
+  if(mode==="quest")dragons.forEach(function(d){
+    if(!d.alive){list.push({by:(d.y+d.s)*TS,f:function(){drawCoinPile(d,cx,cy)}});return}
+    list.push({by:(d.y+d.s)*TS,f:function(){
+      var sc=d.boss?1.5:1,dx=d.x*TS-cx,dy=d.y*TS-cy+(d.boss?2:0);
+      ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(dx+2,dy+d.s*TS-4,d.s*TS-4,4);
+      drawDragon(ctx,d,dx,dy,clock+d.i,sc,d.cool>0?.55:1,0);
+      if(d.cool>0){ctx.fillStyle="#b3262e";ctx.fillRect(dx+d.s*TS/2-5,dy-8,10,8);ctx.fillStyle="#fff";ctx.fillRect(dx+d.s*TS/2-2,dy-6,4,4)}
+      if(target&&target.o===d){var cxx=dx+d.s*TS/2,cyy=dy+d.s*TS-2,rr=d.s*TS/2+10+(reduce?0:Math.sin(clock*5)*2);
+        ctx.strokeStyle=d.cool>0?"#b3262e":"#f0b83c";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(cxx,cyy,rr,rr/2,0,0,Math.PI*2);ctx.stroke();
+        if(d.cool<=0){ctx.fillStyle=OUT;ctx.fillRect(cxx-6,dy-14,13,13);ctx.fillStyle="#f0b83c";ctx.fillRect(cxx-5,dy-13,11,11);ctx.fillStyle=OUT;ctx.font="bold 9px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("E",cxx,dy-7)}}
+    }});
+  });
+  if(target&&target.kind==="obj"){var ob=target.o;list.push({by:99999,f:function(){var ox=(ob.x+ob.w/2)*TS-cx,oy=(ob.y+ob.h)*TS-cy,rr=ob.w*TS/2+8+(reduce?0:Math.sin(clock*5)*2);
+    ctx.strokeStyle="#f0b83c";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(ox,oy,rr,rr/2,0,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=OUT;ctx.fillRect(ox-6,oy-ob.h*TS-16,13,13);ctx.fillStyle="#f0b83c";ctx.fillRect(ox-5,oy-ob.h*TS-15,11,11);ctx.fillStyle=OUT;ctx.font="bold 9px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("E",ox,oy-ob.h*TS-9)}})}
+  for(var id in remote){(function(r){
+    list.push({by:r.y,f:function(){
+      var rx=Math.round(r.x-cx),ry=Math.round(r.y-cy);if(rx<-30||rx>VW+30||ry<-10||ry>VH+60)return;
+      var mv=r.mv&&Math.hypot(r.tx-r.x,r.ty-r.y)>.8;
+      drawChar(ctx,rx,ry,{arch:r.ar,style:r.st,robe:ROBES[r.rb]},r.d,Math.floor(clock*8)%2,mv&&!reduce?(Math.floor(clock*8)%2):0);
+      plate(rx,ry,r.nm,r.md,false);
+      if(r.eu>nowp&&r.em)bubble(rx,ry,EMOTES[r.em]);
+    }});
+  })(remote[id])}
+  list.push({by:P.y,f:function(){
+    var px=Math.round(P.x-cx),py=Math.round(P.y-cy);
+    drawChar(ctx,px,py,me,P.dir,Math.floor(clock*8)%2,P.mv&&!reduce?(Math.floor(clock*8)%2):0);
+    plate(px,py,me.name,modeCode(),true);
+    if(emoteT&&nowp<emoteUntil&&emoteId)bubble(px,py,EMOTES[emoteId]);
+  }});
+  list.sort(function(a,b){return a.by-b.by}).forEach(function(o){o.f()});
+  drops=drops.filter(function(d){return d.life>0});
+  drops.forEach(function(d){ctx.fillStyle="#bfe6fa";ctx.fillRect(Math.round(d.x-cx),Math.round(d.y-cy),2,2)});
+  var dusk=.3*(0.5-0.5*Math.cos(elapsedWorld/240*Math.PI*2));
+  if(dusk>0.01){ctx.fillStyle="rgba(42,27,77,"+dusk.toFixed(3)+")";ctx.fillRect(0,0,VW,VH);
+    ctx.globalCompositeOperation="lighter";lanterns.forEach(function(l){var lx=l.x-cx,ly=l.y-cy;
+      if(lx<-40||lx>VW+40||ly<-40||ly>VH+40)return;
+      var g=ctx.createRadialGradient(lx,ly,1,lx,ly,34);g.addColorStop(0,"rgba(255,190,80,"+(dusk*1.6).toFixed(3)+")");g.addColorStop(1,"rgba(255,190,80,0)");ctx.fillStyle=g;ctx.fillRect(lx-34,ly-34,68,68)});
+    ctx.globalCompositeOperation="source-over"}
+  lanterns.forEach(function(l){var lx=l.x-cx,ly=l.y-cy;if(lx<-10||lx>VW+10||ly<-10||ly>VH+10)return;ctx.fillStyle=OUT;ctx.fillRect(lx-1,ly-9,3,11);ctx.fillStyle="#e8b34a";ctx.fillRect(lx-2,ly-12,5,5)});
+  motes.forEach(function(m){ctx.fillStyle="rgba(255,235,190,.35)";ctx.fillRect(Math.round(m.x),Math.round(m.y),m.s,m.s)});
+  var s=1,mx=VW-MW*s-4,my=4;
+  ctx.fillStyle=OUT;ctx.fillRect(mx-2,my-2,MW*s+4,MH*s+4);ctx.drawImage(mm,0,0,MW,MH,mx,my,MW*s,MH*s);
+  if(mode==="quest")dragons.forEach(function(d){if(d.alive){ctx.fillStyle=d.boss?"#ff4040":"#ffd34d";ctx.fillRect(mx+d.x*s,my+d.y*s,d.boss?3:2,d.boss?3:2)}});
+  for(var id3 in remote){var rr=remote[id3];ctx.fillStyle="#52d3ff";ctx.fillRect(mx+rr.x/TS*s-1,my+rr.y/TS*s-1,2,2)}
+  if(Math.floor(clock*3)%2===0){ctx.fillStyle="#fff";ctx.fillRect(mx+P.x/TS*s-1,my+P.y/TS*s-1,3,3)}
+}
+var elapsedWorld=0,emoteUntil=0;
+
+/* ================= UPDATE ================= */
+function blockedAt(x,y){
+  var pts=[[x-5,y-3],[x+5,y-3],[x-5,y+1],[x+5,y+1]];
+  for(var i=0;i<4;i++){var tx=Math.floor(pts[i][0]/TS),ty=Math.floor(pts[i][1]/TS);
+    if(tx<0||ty<0||tx>=MW||ty>=MH)return true;var k=ty*MW+tx;
+    if(solid[k]||(mode==="quest"&&dsolid[k]))return true}
+  return false;
+}
+var KM={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right",W:"up",S:"down",A:"left",D:"right"};
+function sendEmote(i){
+  if(state!=="play")return;emoteId=i;emoteT=Date.now();emoteUntil=performance.now()+3500;sfx.pop();pub(true);
+}
+function splash(){
+  sfx.splash();var fx=12*TS+16,fy=31*TS+8;
+  for(var i=0;i<18;i++)drops.push({x:fx+(Math.random()-.5)*14,y:fy+(Math.random()-.5)*8,vx:(Math.random()-.5)*30,vy:-20-Math.random()*30,life:.9});
+  sendEmote(5);
+}
+function update(dt){
+  motes.forEach(function(m){m.x+=m.v*dt;m.y-=m.v*.2*dt;if(m.x>VW)m.x=0;if(m.y<0)m.y=VH});
+  drops.forEach(function(d){d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=90*dt;d.life-=dt});
+  P.mv=false;
+  if(joined)syncRemote(dt);
+  if(state!=="play"){if(joined)pub(false);return}
+  elapsedWorld+=dt;
+  if(mode==="quest")elapsed+=dt;
+  var dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
+  if(dx||dy){var l=Math.sqrt(dx*dx+dy*dy),sp=60*dt,nx=P.x+dx/l*sp,ny=P.y+dy/l*sp;
+    if(!blockedAt(nx,P.y))P.x=nx;if(!blockedAt(P.x,ny))P.y=ny;
+    P.mv=true;P.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?1:0)}
+  dragons.forEach(function(d){if(d.cool>0)d.cool=Math.max(0,d.cool-dt)});
+  target=null;var best=999;
+  if(mode==="quest")dragons.forEach(function(d){if(!d.alive)return;var r=d.s*TS/2,d2=Math.hypot(P.x-(d.x*TS+r),P.y-(d.y*TS+d.s*TS));if(d2<r+26&&d2<best){best=d2;target={kind:"dragon",o:d}}});
+  OBJS.forEach(function(o){var d2=Math.hypot(P.x-(o.x+o.w/2)*TS,P.y-(o.y+o.h)*TS);if(d2<o.w*TS/2+24&&d2<best){best=d2;target={kind:"obj",o:o}}});
+  var pr=$("prompt");
+  if(target){pr.hidden=false;
+    pr.textContent=target.kind==="dragon"?(target.o.cool>0?"Resting… "+Math.ceil(target.o.cool)+" s":"Press E or A to challenge"):"Press E or A: "+target.o.label}
+  else pr.hidden=true;
+  if(mode==="quest"){var m=Math.floor(elapsed/60),s=Math.floor(elapsed%60);$("hTime").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+  if(joined)pub(false);
+  if(clock%1<dt)netUI();
+}
+function loop(ts){
+  var dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;clock+=dt;
+  update(dt);
+  if(!$("s-game").hidden)draw();
+  if(!$("battle").hidden)drawBattle(dt);
+  requestAnimationFrame(loop);
+}
+
+/* ================= BATTLE (single-player session) ================= */
+function drawBattle(dt){
+  if(!bt)return;bt.t+=dt;
+  bctx.imageSmoothingEnabled=false;bctx.clearRect(0,0,150,90);
+  var dark=bt.d.pal===PAL[3]||bt.d.pal===PAL[4];
+  var g=bctx.createLinearGradient(0,0,0,90);g.addColorStop(0,dark?"#3a2428":"#8fc0e8");g.addColorStop(1,dark?"#1c1214":"#f0d9a0");
+  bctx.fillStyle=g;bctx.fillRect(0,0,150,90);
+  bctx.fillStyle=dark?"#2a1f1c":"#d9b86a";bctx.fillRect(0,70,150,20);
+  var sc=bt.d.boss?2.1:1.9,xo=0,yo=0,al=1;
+  if(bt.mode==="lunge"){var k=bt.t/.6;xo=Math.sin(Math.min(1,k)*Math.PI)*-18;yo=Math.sin(Math.min(1,k)*Math.PI)*8;if(k>=1){bt.mode="idle"}}
+  if(bt.mode==="dissolve"){al=Math.max(0,1-bt.t/1.1);yo=-bt.t*10}
+  if(al>0)drawDragon(bctx,bt.d,(150-34*sc)/2+10,(66-30*sc)+yo,bt.t+bt.d.i,sc,al,xo);
+  if(bt.mode==="dissolve"){
+    for(var i=0;i<24;i++){var a=i*1.7,r=bt.t*38+i%5*4;bctx.fillStyle=i%2?"#f0b83c":"#2fae74";bctx.fillRect(Math.round(75+Math.cos(a)*r),Math.round(45+Math.sin(a)*r*.7),2,2)}
+  }
+}
+function openBattle(d){
+  state="battle";keys={};sfx.open();pub(true);
+  bt={d:d,t:0,mode:"idle",phase:"intro"};
+  var q=Q[d.i];
+  $("bTitle").textContent="Dragon "+(d.i+1)+" of 15: "+d.n;
+  $("bVice").textContent="Symbol: "+d.v+" · Theme: "+q.th;
+  $("bQ").textContent=q.q;
+  $("bFb").hidden=true;$("bOpts").innerHTML="";$("bcard").classList.remove("flash","rad");
+  var row=$("bRow");row.innerHTML="";
+  var a=el("button","btn","Accept the challenge"),b=el("button","btn alt","Decline");
+  a.onclick=showOptions;b.onclick=closeBattle;row.appendChild(a);row.appendChild(b);
+  $("battle").hidden=false;a.focus();
+}
+function showOptions(){
+  var q=Q[bt.d.i];bt.phase="answer";$("bRow").innerHTML="";
+  var opts=shuffle([{t:q.c,ok:true},{t:q.w[0],ok:false},{t:q.w[1],ok:false}]),box=$("bOpts");box.innerHTML="";
+  opts.forEach(function(o,i){
+    var b=el("button","opt",String.fromCharCode(65+i)+". "+o.t);
+    b.onclick=function(){submit(o,b,opts)};box.appendChild(b);
+  });
+  box.firstChild.focus();
+}
+function submit(o,btn,opts){
+  if(bt.phase!=="answer")return;bt.phase="result";
+  var q=Q[bt.d.i],btns=$("bOpts").children,i;
+  for(i=0;i<btns.length;i++){btns[i].disabled=true;if(opts[i].ok)btns[i].classList.add("ok")}
+  var fb=$("bFb");fb.innerHTML="";fb.hidden=false;
+  if(o.ok){
+    G.score+=100;G.def++;G.right++;bt.d.alive=false;setDragonSolid();bt.t=0;bt.mode="dissolve";sfx.ok();
+    $("bcard").classList.add("rad");
+    fb.appendChild(el("p","hd","Correct! +100 points"));fb.appendChild(el("p",null,"The dragon is defeated."));
+  }else{
+    btn.classList.add("bad");G.lives--;G.wrong++;bt.d.cool=8;bt.t=0;bt.mode="lunge";sfx.bad();
+    $("bcard").classList.add("flash");
+    fb.appendChild(el("p","hd","Not this time. −1 life"));
+    fb.appendChild(el("p",null,"The correct answer was: "+q.c));
+  }
+  fb.appendChild(el("p",null,q.e));
+  hud();pub(true);
+  var row=$("bRow");row.innerHTML="";var c=el("button","btn","Continue");c.onclick=closeBattle;row.appendChild(c);c.focus();
+}
+function closeBattle(){
+  var wasResult=bt&&bt.phase==="result";
+  $("battle").hidden=true;bt=null;keys={};state="play";
+  if(wasResult){
+    if(G.lives<=0){endGame(false);return}
+    if(G.def>=15){endGame(true);return}
+  }
+  pub(true);
+}
+
+/* ================= HUD & SCREENS ================= */
+function hud(){
+  $("hProg").textContent=G.def+"/15";$("hScore").textContent=G.score+" pts";
+  $("hLives").textContent="♥".repeat(Math.max(0,G.lives))+"♡".repeat(Math.max(0,3-G.lives));
+  $("hud").className=mode==="quest"?"":"lobby";
+}
+function show(id){["s-load","s-menu","s-char","s-game","s-lb","s-end"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function fmt(s){var m=Math.floor(s/60),r=Math.floor(s%60);return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function lbGet(){
+  if (netMode === "firebase" && globalLb.length) return globalLb;
+  try { return JSON.parse(localStorage.getItem("mdq-lb") || "[]"); } catch(e) { return []; }
+}
+function lbAdd(e){
+  var l = [];
+  try { l = JSON.parse(localStorage.getItem("mdq-lb") || "[]"); } catch(x) {}
+  l.push(e); l.sort(function(a, b){ return b.s - a.s || a.t - b.t; }); l = l.slice(0, 5);
+  try { localStorage.setItem("mdq-lb", JSON.stringify(l)); } catch(x) {}
+  if (netMode === "firebase" && fbLbRef) {
+    fbLbRef.push({ n: e.n, s: e.s, d: e.d, t: e.t, ts: Date.now() }).catch(function(){});
+  }
+}
+function showLb(){
+  var b=$("lbBody");b.innerHTML="";var l=lbGet();
+  if(!l.length){b.appendChild(el("p",null,"No runs saved yet. Finish a quest to appear here."))}
+  else{var t=el("table","lb"),h=el("tr");["#","Name","Score","Dragons","Time"].forEach(function(x){h.appendChild(el("th",null,x))});t.appendChild(h);
+    l.forEach(function(e,i){var r=el("tr");[i+1,e.n,e.s,e.d+"/15",fmt(e.t)].forEach(function(x){r.appendChild(el("td",null,String(x)))});t.appendChild(r)});b.appendChild(t)}
+  show("s-lb");state="lb";
+}
+function enterLobby(){
+  mode="lobby";joined=true;state="play";keys={};
+  G={score:0,lives:3,def:0,right:0,wrong:0};
+  $("hName").textContent=me.name;hud();show("s-game");netUI();pub(true);
+}
+function startQuest(){
+  G={score:0,lives:3,def:0,right:0,wrong:0};elapsed=0;mode="quest";
+  P.x=START.x*TS+8;P.y=START.y*TS+8;P.dir=0;keys={};
+  dragons.forEach(function(d){d.alive=true;d.cool=0});setDragonSolid();
+  $("hTime").textContent="00:00";hud();closePanels();state="play";pub(true);
+}
+function toLobby(){
+  mode="lobby";G={score:0,lives:3,def:0,right:0,wrong:0};hud();
+  show("s-game");state="play";keys={};pub(true);
+}
+function endGame(win){
+  state="end";win?sfx.win():sfx.lose();
+  if(G.score>0)lbAdd({n:me.name,s:G.score,d:G.def,t:Math.round(elapsed)});
+  $("endTitle").textContent=win?"Victory! The realm is in balance":"Game over";
+  $("endMsg").textContent=win?"You defeated all 15 dragons and cleared the trade realm.":"You lost all 3 lives. Review the explanations and try again.";
+  var box=$("endStats");box.innerHTML="";
+  [["Final score",G.score],["Dragons defeated",G.def+" of 15"],["Correct answers",G.right],["Wrong answers",G.wrong],["Lives remaining",Math.max(0,G.lives)],["Time",fmt(elapsed)]].forEach(function(r){
+    var d=el("div","stat");d.appendChild(el("span",null,r[0]));d.appendChild(el("strong",null,String(r[1])));box.appendChild(d)});
+  show("s-end");
+}
+function closePanels(){["board","players","pause"].forEach(function(i){$(i).hidden=true})}
+function pause(){if(state!=="play")return;state="pause";keys={};$("pLobby").hidden=mode!=="quest";$("pause").hidden=false;$("resumeBtn").focus()}
+function resume(){$("pause").hidden=true;state="play"}
+function openPlayers(){if(state!=="play")return;state="panel";keys={};renderPlayers();$("players").hidden=false;$("plClose").focus()}
+function closePlayers(){$("players").hidden=true;state="play"}
+function openBoard(){
+  state="panel";keys={};var c=$("boardCard");c.innerHTML="";
+  c.appendChild(el("h2",null,"Quest Board"));
+  c.appendChild(el("p",null,"Fifteen dragons guard the trade realm. Answer each dragon’s question about sale contracts to defeat it. You have 3 lives."));
+  c.appendChild(el("p","muted","Your quest is your own. Other players can see you walking around, but they cannot change your questions, lives, dragons or score."));
+  var row=el("div","row");
+  if(mode==="lobby"){var b=el("button","btn","Begin my dragon quest");b.onclick=startQuest;row.appendChild(b)}
+  else{c.appendChild(el("p",null,"Quest in progress: "+G.def+"/15 dragons defeated."));
+    var k=el("button","btn","Keep going");k.onclick=closeBoard;row.appendChild(k);
+    var a=el("button","btn alt","Abandon quest and return to lobby");a.onclick=function(){closeBoard();toLobby()};row.appendChild(a)}
+  var cl=el("button","btn alt","Close");cl.onclick=closeBoard;row.appendChild(cl);c.appendChild(row);
+  $("board").hidden=false;row.firstChild.focus();
+}
+function closeBoard(){$("board").hidden=true;state="play"}
+
+/* ================= CHARACTER SELECT ================= */
+function previewCanvas(i){
+  var c=document.createElement("canvas");c.width=32;c.height=40;var x=c.getContext("2d");x.imageSmoothingEnabled=false;
+  drawChar(x,16,34,{arch:i,style:0,robe:me.robe},0,0,0);return c;
+}
+function renderChars(){
+  var box=$("chars");box.innerHTML="";
+  ARCH.forEach(function(a,i){
+    var b=el("button","chr");b.setAttribute("aria-pressed",me.arch===i);b.appendChild(previewCanvas(i));b.appendChild(el("span",null,a.n));
+    b.onclick=function(){me.arch=i;me.style=0;renderChars();renderStyles()};box.appendChild(b)});
+}
+function renderStyles(){
+  var s=$("styleSel");s.innerHTML="";ARCH[me.arch].styles.forEach(function(n,i){var o=el("option",null,n);o.value=i;s.appendChild(o)});s.value=me.style;
+}
+function renderSwatches(){
+  var box=$("sw");box.innerHTML="";var nm=["Emerald","Lapis","Gold","Crimson"];
+  ROBES.forEach(function(c,i){var b=el("button");b.style.background=c;b.setAttribute("aria-label",nm[i]+" robe");b.setAttribute("aria-pressed",me.robe===c);
+    b.onclick=function(){me.robe=c;renderSwatches();renderChars()};box.appendChild(b)});
+}
+
+/* ================= INPUT ================= */
+function interact(){
+  if(state!=="play"||!target)return;
+  if(target.kind==="dragon"){if(target.o.cool<=0)openBattle(target.o)}
+  else if(target.o.id==="board")openBoard();
+  else if(target.o.id==="fountain")splash();
+}
+window.addEventListener("keydown",function(e){
+  if(state==="play"){
+    if(KM[e.key]){keys[KM[e.key]]=true;e.preventDefault()}
+    else if(e.key==="e"||e.key==="E"||e.key==="Enter"||e.key===" "){e.preventDefault();interact()}
+    else if(e.key==="Escape")pause();
+    else if(e.key==="p"||e.key==="P")openPlayers();
+    else if(e.key==="m"||e.key==="M")toggleMusic();
+    else if(e.key>="1"&&e.key<="4")sendEmote(+e.key);
+  }else if(state==="battle"){
+    if(e.key==="Escape"&&bt&&bt.phase==="intro")closeBattle();
+    var n=e.key.toLowerCase();
+    if(bt&&bt.phase==="answer"&&(n==="1"||n==="2"||n==="3"||n==="a"||n==="b"||n==="c")){
+      var idx=n==="1"||n==="a"?0:(n==="2"||n==="b"?1:2),b=$("bOpts").children[idx];if(b)b.click()}
+  }else if(state==="pause"&&e.key==="Escape")resume();
+  else if(state==="panel"&&e.key==="Escape"){if(!$("players").hidden)closePlayers();else closeBoard()}
+});
+window.addEventListener("keyup",function(e){if(KM[e.key])keys[KM[e.key]]=false});
+window.addEventListener("blur",function(){keys={}});
+Array.prototype.forEach.call($("dpad").querySelectorAll("button"),function(b){
+  var k=b.dataset.k;
+  b.addEventListener("pointerdown",function(e){e.preventDefault();keys[k]=true;b.classList.add("on")});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){b.addEventListener(ev,function(){keys[k]=false;b.classList.remove("on")})});
+});
+$("aBtn").addEventListener("pointerdown",function(e){e.preventDefault();interact()});
+$("emBtn").addEventListener("pointerdown",function(e){e.preventDefault();emIdx=emIdx%4+1;sendEmote(emIdx)});
+$("playBtn").onclick=function(){show("s-char");state="char";renderChars();renderStyles();renderSwatches();$("nameIn").value=me.name==="Musafir"?"":me.name};
+$("howBtn").onclick=function(){$("how").hidden=!$("how").hidden};
+$("lbBtn").onclick=showLb;$("lbBack").onclick=function(){show("s-menu");state="menu"};
+$("endLb").onclick=showLb;
+$("backBtn").onclick=function(){show("s-menu");state="menu"};
+$("styleSel").onchange=function(){me.style=+this.value};
+$("startBtn").onclick=function(){me.name=($("nameIn").value.trim()||"Musafir").replace(/[^\w\u0600-\u06FF .’'-]/g,"").slice(0,14)||"Musafir";enterLobby()};
+$("toLobby").onclick=toLobby;$("againBtn").onclick=function(){toLobby();startQuest()};
+$("pauseBtn").onclick=pause;$("resumeBtn").onclick=resume;$("plBtn").onclick=openPlayers;$("plClose").onclick=closePlayers;
+$("pLobby").onclick=function(){$("pause").hidden=true;toLobby()};
+$("quitBtn").onclick=function(){$("pause").hidden=true;leaveIsland();mode="lobby";show("s-menu");state="menu";netUI()};
+
+/* ================= BOOT ================= */
+build();syncAudioUI();netInit();
+var lp=0,lt=setInterval(function(){lp+=14+Math.random()*10;$("loadBar").style.width=Math.min(100,lp)+"%";
+  if(lp>=100){clearInterval(lt);show("s-menu");state="menu"}},120);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
