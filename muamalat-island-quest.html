@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muamalat Island Quest</title>
+<meta name="claude:search" content="A 2D pixel-art educational archipelago adventure about sale-based contracts in Fiqh Muamalat with a live online island hub. Players sail wooden dhow boats between 16 islands (1 safe hub port + 15 challenge islands), each guarded by a unique monster species (Goblin, Golem, Djinn, Mimic, Imp, Serpent, Wraith, Basilisk, Harpy, Manticore, Chimera, Kraken, Drake, Sea-Leviathan, Dragon) with scenario-based questions, three answers, and three lives.">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#d8e6e2; --panel:#f6ecd0; --text:#2a2118; --muted:#6a5a40; --line:#2a2118;
+  --lapis:#1f4f8f; --lapis-text:#ffffff; --gold:#d79a1c; --ok:#1f8a58; --bad:#b3262e; --veil:rgba(16,22,28,.80);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1a26; --panel:#1a283c; --text:#f3ead2; --muted:#b5a888; --line:#05080f;
+    --lapis:#6aa6ff; --lapis-text:#06142b; --gold:#f0b83c; --ok:#2fae74; --bad:#e0505a; --veil:rgba(2,5,12,.84);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1a26; --panel:#1a283c; --text:#f3ead2; --muted:#b5a888; --line:#05080f;
+  --lapis:#6aa6ff; --lapis-text:#06142b; --gold:#f0b83c; --ok:#2fae74; --bad:#e0505a; --veil:rgba(2,5,12,.84);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Courier New",ui-monospace,monospace;font-weight:800;line-height:1.2;margin:0 0 8px}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scr{max-width:580px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.btn{background:var(--lapis);color:var(--lapis-text);border:3px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:8px;padding:9px 18px;font-weight:800}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.alt{background:var(--panel);color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.muted{color:var(--muted)}
+.title{text-align:center;margin-top:10px}
+.title h1{letter-spacing:1px;text-shadow:3px 3px 0 var(--gold)}
+.bar{height:14px;border:3px solid var(--line);border-radius:7px;background:var(--panel);overflow:hidden;max-width:300px;margin:14px auto}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+ul.obj{margin:6px 0 0;padding-left:20px}
+.chip{display:inline-block;background:var(--panel);border:3px solid var(--line);border-radius:999px;padding:1px 12px;font-weight:800;font-size:14px}
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chr{background:var(--panel);border:3px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-weight:700;font-size:14px}
+.chr[aria-pressed="true"]{outline:4px solid var(--gold);outline-offset:1px}
+.chr canvas{width:100%;max-width:96px;image-rendering:pixelated;display:block;margin:0 auto 4px}
+.sw{display:flex;gap:10px;margin:8px 0}
+.sw button{width:42px;height:42px;border-radius:8px;border:3px solid var(--line)}
+.sw button[aria-pressed="true"]{outline:4px solid var(--gold);outline-offset:2px}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+input[type=text]{font:inherit;padding:9px;border-radius:8px;border:3px solid var(--line);background:var(--panel);color:var(--text);width:100%;max-width:260px}
+select{font:inherit;padding:8px;border-radius:8px;border:3px solid var(--line);background:var(--panel);color:var(--text)}
+.vol{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vol label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px}
+input[type=range]{accent-color:var(--gold);width:120px}
+#s-game{max-width:820px;margin:0 auto;padding:8px 10px}
+#hud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-family:"Courier New",ui-monospace,monospace;font-weight:800;font-size:14px}
+#hud .tag{background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:1px 8px}
+#hud .sp{flex:1}
+#hud button{background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:1px 8px;font-weight:800}
+#hud input[type=range]{width:70px}
+#hud.lobby .q{display:none}
+.wrap{position:relative;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:8px;overflow:hidden;background:#1b4f78}
+canvas#cv{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;image-rendering:crisp-edges}
+#locTag{position:absolute;left:6px;top:6px;background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:1px 8px;font-family:"Courier New",ui-monospace,monospace;font-size:12px;font-weight:800;opacity:.94}
+#prompt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--panel);border:3px solid var(--line);border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+#netNote{position:absolute;left:6px;bottom:6px;background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700}
+.pad{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;user-select:none;-webkit-user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
+.dpad button,.abtn,.ebtn{touch-action:none;background:var(--panel);border:3px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:10px;font-weight:800;font-size:22px}
+.dpad button.on,.abtn:active,.ebtn:active{background:var(--gold)}
+.abtn{width:76px;height:76px;border-radius:50%;font-size:26px}
+.ebtn{width:76px;height:44px;font-size:15px;margin-bottom:8px;display:block}
+@media (hover:hover) and (pointer:fine){.pad{display:none}}
+.ov{position:fixed;inset:0;background:var(--veil);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px));overflow:auto;z-index:30}
+.ov .card{width:100%;max-width:580px;max-height:100%;overflow:auto;margin:0}
+.flash{animation:fl .5s}
+@keyframes fl{0%{box-shadow:0 0 0 999px rgba(179,38,46,.55) inset}100%{box-shadow:0 4px 0 var(--line)}}
+.rad{animation:rd .9s}
+@keyframes rd{0%{box-shadow:0 0 40px 10px rgba(47,174,116,.9),0 0 0 999px rgba(240,184,60,.4) inset}100%{box-shadow:0 4px 0 var(--line)}}
+@media (prefers-reduced-motion: reduce){.flash,.rad{animation:none}}
+#bcv{display:block;width:100%;max-width:300px;margin:0 auto 6px;image-rendering:pixelated;border:3px solid var(--line);border-radius:6px;background:#2b2230;aspect-ratio:5/3}
+.vice{font-size:13px;color:var(--muted);text-align:center;margin:0 0 8px}
+.q{font-weight:800;font-size:17px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:700;font-size:15px}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);color:#fff}
+.scroll{border:3px double var(--line);border-radius:6px;padding:10px 12px;margin-top:10px;background:var(--panel);font-family:Georgia,"Times New Roman",serif}
+.scroll .hd{font-weight:800;font-size:19px;margin:0 0 4px}
+table.lb{width:100%;border-collapse:collapse}
+table.lb th,table.lb td{padding:6px 4px;border-bottom:1px dashed var(--muted);text-align:left}
+.stat{display:flex;justify-content:space-between;border-bottom:1px dashed var(--muted);padding:5px 0}
+.pl{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--muted);padding:6px 0}
+.pl .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
+.pl .nm{font-weight:800}
+.pl .st{margin-left:auto;color:var(--muted);font-size:14px;text-align:right}
+.isle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-top:8px;max-height:240px;overflow:auto;padding-right:4px}
+.isle-item{border:2px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12px;background:var(--bg)}
+.isle-item.done{border-color:var(--ok);opacity:.78}
+</style>
+</head>
+<body>
+<section class="scr" id="s-load">
+  <div class="title"><h1>Muamalat Island Quest</h1><p class="muted">Charting the archipelago…</p></div>
+  <div class="bar"><i id="loadBar"></i></div>
+</section>
+
+<section class="scr" id="s-menu" hidden>
+  <div class="title"><h1>Muamalat Island Quest</h1><p class="muted">Sail the 16-island trade archipelago &amp; master sale-based contracts</p></div>
+  <div class="card">
+    <p style="margin:0 0 8px"><span class="chip" id="netChip">Connecting…</span></p>
+    <h2>The quest</h2>
+    <p style="margin:0">Begin at <strong>Jazeera al-Souq</strong>, the safe hub port. Meet other online travellers, then board your wooden <em>dhow</em> boat to sail across <strong>15 challenge islands</strong>. Each island has its own biome and a unique guardian monster (Goblin, Golem, Djinn, Mimic, Imp, Serpent, Wraith, Basilisk, Harpy, Manticore, Chimera, Kraken, Drake, Sea-Leviathan, and Dragon). Answer each scenario-based Bay’ question correctly to defeat the monster and restore the island.</p>
+    <h3 style="margin-top:12px">Learning goals</h3>
+    <ul class="obj">
+      <li>Evaluate real-life scenarios for Musawamah, Murabahah, Istisna’, Salam, and Sarf.</li>
+      <li>Identify Shariah issues such as hidden costs, delayed possession (Riba al-Nasi’ah), and incomplete specifications.</li>
+      <li>Distinguish between look-alike contracts (Musawamah vs Murabahah, Salam vs Istisna’).</li>
+    </ul>
+    <div class="row"><button class="btn" id="playBtn">Play</button><button class="btn alt" id="lbBtn">Leaderboard</button><button class="btn alt" id="howBtn">How to play</button></div>
+  </div>
+  <div class="card">
+    <h3>Music and sound</h3>
+    <div class="vol"><button class="btn alt mbtn" type="button">♪ Music: on</button><label>Music <input type="range" class="vrange" min="0" max="100" value="50" aria-label="Music volume"></label><label>Effects <input type="range" class="srange" min="0" max="100" value="60" aria-label="Effects volume"></label></div>
+    <p class="muted" style="margin:6px 0 0;font-size:13px">Music starts after your first tap or click.</p>
+  </div>
+  <div class="card" id="how" hidden>
+    <h3>How to play</h3>
+    <ul class="obj">
+      <li>Walk on land and sail on water with <strong>WASD</strong> or the arrow keys (or the on-screen pad).</li>
+      <li>Walk onto the wooden jetty at any island and press <strong>E</strong> (or <strong>A</strong>) at the anchored boat to board and sail across the sea.</li>
+      <li>While sailing, steer to any island’s dock and press <strong>E</strong> (or simply sail onto the jetty) to disembark and explore.</li>
+      <li>Press <strong>E</strong> at the Quest Board on Jazeera al-Souq to begin your 15-island voyage (and view the Island Directory).</li>
+      <li>Stand close to a monster and press <strong>E</strong> to read its scenario. Accept to answer, or decline with no penalty.</li>
+      <li>Right answer: +100 points and the island beacon is lit. Wrong answer: −1 life, and the monster rests for 8 seconds.</li>
+      <li>Press <strong>1–4</strong> to emote, <strong>P</strong> for Players, and <strong>Esc</strong> to pause.</li>
+    </ul>
+  </div>
+  <p class="muted" style="text-align:center;font-size:13px">Muamalat GameLab · 16 Islands · 15 Unique Monsters · Scenario-Based Bay’ Quiz</p>
+</section>
+
+<section class="scr" id="s-char" hidden>
+  <h2>Choose your voyager</h2>
+  <div class="card">
+    <div class="chars" id="chars" role="group" aria-label="Character"></div>
+    <label class="f" for="styleSel">Style</label>
+    <select id="styleSel"></select>
+    <label class="f">Robe colour</label>
+    <div class="sw" id="sw" role="group" aria-label="Robe colour"></div>
+    <label class="f" for="nameIn">Your username</label>
+    <input type="text" id="nameIn" maxlength="14" placeholder="Musafir" autocomplete="off">
+    <div class="row"><button class="btn" id="startBtn">Sail to Jazeera al-Souq</button><button class="btn alt" id="backBtn">Back</button></div>
+  </div>
+</section>
+
+<section id="s-game" hidden>
+  <div id="hud" class="lobby">
+    <span class="tag" id="hName"></span>
+    <span class="tag" id="hOnline">Online: 1</span>
+    <span class="tag" id="hMode">On Foot</span>
+    <span class="tag q" id="hProg">Islands: 0/15</span>
+    <span class="tag q" id="hTime">00:00</span>
+    <span class="tag q" id="hLives"></span>
+    <span class="tag q" id="hScore">0 pts</span>
+    <span class="sp"></span>
+    <button id="hMus" aria-label="Toggle music">♪</button>
+    <input type="range" class="vrange" id="hVol" min="0" max="100" value="50" aria-label="Music volume">
+    <button id="plBtn">Players</button>
+    <button id="pauseBtn" aria-label="Pause">II</button>
+  </div>
+  <div class="wrap">
+    <canvas id="cv" width="256" height="192" aria-label="Pixel map of the 16-island archipelago. Use WASD or arrow keys to walk or sail, and E to interact or board boat."></canvas>
+    <div id="locTag">Jazeera al-Souq (Safe Hub)</div>
+    <div id="prompt" hidden></div>
+    <div id="netNote" hidden></div>
+  </div>
+  <div class="pad">
+    <div class="dpad" id="dpad">
+      <span></span><button data-k="up" aria-label="Move up">▲</button><span></span>
+      <button data-k="left" aria-label="Move left">◀</button><span></span><button data-k="right" aria-label="Move right">▶</button>
+      <span></span><button data-k="down" aria-label="Move down">▼</button><span></span>
+    </div>
+    <div><button class="ebtn" id="emBtn">Emote</button><button class="abtn" id="aBtn" aria-label="Interact">A</button></div>
+  </div>
+</section>
+
+<section class="scr" id="s-lb" hidden>
+  <h2>Leaderboard</h2>
+  <div class="card"><p class="muted" style="margin:0 0 8px;font-size:14px">Top archipelago runs from all players.</p><div id="lbBody"></div>
+  <div class="row"><button class="btn" id="lbBack">Back</button></div></div>
+</section>
+
+<section class="scr" id="s-end" hidden>
+  <div class="card">
+    <h2 id="endTitle"></h2><p id="endMsg" style="margin:0 0 8px"></p>
+    <div id="endStats"></div>
+    <div class="row"><button class="btn" id="toLobby">Back to Jazeera al-Souq</button><button class="btn alt" id="againBtn">Sail quest again</button><button class="btn alt" id="endLb">Leaderboard</button></div>
+  </div>
+</section>
+
+<div class="ov" id="battle" hidden role="dialog" aria-modal="true" aria-label="Monster challenge">
+  <div class="card" id="bcard">
+    <canvas id="bcv" width="150" height="90" aria-hidden="true"></canvas>
+    <h3 id="bTitle" style="text-align:center;margin:0"></h3>
+    <p class="vice" id="bVice"></p>
+    <p class="q" id="bQ"></p>
+    <div class="opts" id="bOpts"></div>
+    <div class="scroll" id="bFb" hidden aria-live="polite"></div>
+    <div class="row" id="bRow"></div>
+  </div>
+</div>
+
+<div class="ov" id="board" hidden role="dialog" aria-modal="true" aria-label="Quest Board">
+  <div class="card" id="boardCard"></div>
+</div>
+
+<div class="ov" id="players" hidden role="dialog" aria-modal="true" aria-label="Players online">
+  <div class="card"><h2 id="plTitle">Players online</h2><div id="plBody"></div><div class="row"><button class="btn" id="plClose">Close</button></div></div>
+</div>
+
+<div class="ov" id="pause" hidden role="dialog" aria-modal="true" aria-label="Paused">
+  <div class="card"><h2>Paused</h2>
+    <div class="vol"><button class="btn alt mbtn" type="button">♪ Music: on</button><label>Music <input type="range" class="vrange" min="0" max="100" value="50" aria-label="Music volume"></label><label>Effects <input type="range" class="srange" min="0" max="100" value="60" aria-label="Effects volume"></label></div>
+    <div class="row"><button class="btn" id="resumeBtn">Resume</button><button class="btn alt" id="pLobby">Return to Hub Port</button><button class="btn alt" id="quitBtn">Quit to menu</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ================= 15 SCENARIO QUESTIONS (from PDF) ================= */
+var Q=[
+{th:"Bay’ al-Musawamah",q:"A customer purchases a used motorcycle for RM6,500 after negotiating with the seller. The seller refuses to disclose the original purchase price, but both parties willingly agree to the selling price. Which statement is correct?",c:"The transaction is valid because disclosure of the original cost is not a requirement of Musawamah.",w:["The transaction is invalid because the original cost must be disclosed.","The transaction is invalid because the seller must sell the motorcycle at its original cost."],e:"In Bay’ al-Musawamah, the price is determined through mutual negotiation and the seller is not required to reveal the original cost."},
+{th:"Bay’ al-Murabahah",q:"A bank purchases a laptop for RM4,000 and sells it to a customer for RM4,800. However, the bank informs the customer that the profit is RM600 instead of RM800. What is the main Shariah issue?",c:"Lack of transparency regarding the actual cost and profit.",w:["Failure to make full payment in advance.","Failure to exchange two currencies immediately."],e:"Bay’ al-Murabahah is a trust-based cost-plus sale. The seller must truthfully disclose the exact acquisition cost and agreed profit margin."},
+{th:"Bay’ al-Istisna’",q:"A customer orders a custom-made kitchen cabinet for RM12,000. The agreement includes the design and price, but the quality and type of materials are not clearly stated. What is the most appropriate action?",c:"Clearly agree on the material specifications to minimise uncertainty and disputes.",w:["Allow the manufacturer to use any materials without informing the customer.","Cancel the contract because Istisna’ cannot involve customised products."],e:"In Istisna’, clear specifications (type, quality, measurements) are required to avoid gharar (excessive uncertainty) and future disputes."},
+{th:"Bay’ al-Salam",q:"A supermarket agrees to purchase 2,000 kg of rice from a farmer for delivery after six months. The supermarket pays only 30% of the agreed price when signing the contract and promises to pay the balance upon delivery. Which statement best describes the issue?",c:"The arrangement generally fails the full advance payment requirement of Bay’ al-Salam.",w:["The arrangement is automatically valid because both parties agree.","The arrangement becomes Bay’ al-Istisna’ because the rice is delivered later."],e:"A core requirement of Bay’ al-Salam is full advance payment of the capital (ra’s al-mal) at the time the contract is concluded."},
+{th:"Bay’ al-Sarf",q:"Two individuals agree to exchange RM5,000 for an equivalent amount of Japanese Yen. The Ringgit is transferred immediately, but the Yen will only be transferred three days later. What is the main concern?",c:"The transaction may involve Riba al-Nasi’ah due to delayed possession.",w:["The transaction involves Gharar because the currencies have different values.","The transaction is automatically valid because the exchange rate was agreed upon."],e:"Currency exchange (Bay’ al-Sarf) requires immediate mutual possession (taqabud) on the spot. Delaying one side leads to Riba al-Nasi’ah."},
+{th:"Musawamah vs Murabahah",q:"A motorcycle dealer purchases two motorcycles at different costs. For the first motorcycle, the dealer negotiates a selling price without revealing the original cost. For the second motorcycle, the dealer discloses the original cost and adds a fixed profit margin. Which conclusion is correct?",c:"The first is Musawamah, while the second is Murabahah.",w:["Both transactions are Murabahah because the dealer earns a profit.","The first is Murabahah, while the second is Musawamah."],e:"Cost-hidden negotiated sales are Musawamah; cost-plus sales with disclosed acquisition cost and profit margin are Murabahah."},
+{th:"Bay’ al-Salam",q:"A rice supplier agrees to deliver 5,000 kg of rice to a supermarket after four months. The supermarket wants to pay the full amount in advance, but the agreement does not specify the rice quality or delivery date precisely. What should be done?",c:"Specify the quality, quantity and delivery date clearly before proceeding.",w:["Proceed because full advance payment is the only important requirement.","Change the contract to Murabahah because the goods are agricultural products."],e:"Salam requires not only full advance payment, but also precisely specified quantity, quality, and an agreed delivery date and place."},
+{th:"Bay’ al-Istisna’",q:"A construction company agrees to build a school according to a government agency’s specifications. The agency proposes paying 20% initially, 40% during construction and the remaining 40% upon completion. Which statement is most accurate?",c:"The arrangement can be suitable for Istisna’ because payment may be made in stages.",w:["The arrangement is invalid because Istisna’ requires full payment in advance.","The arrangement must be changed to Bay’ al-Salam because construction takes time."],e:"Unlike Salam, Bay’ al-Istisna’ permits flexible payment schedules including progress-based instalments tied to construction milestones."},
+{th:"Bay’ al-Sarf",q:"A Malaysian traveller exchanges RM2,000 into Euros at a money changer. The money changer immediately transfers the Euros into the traveller’s bank account, and the transfer is successfully credited. Which statement is most appropriate?",c:"The transaction may be valid because constructive possession can satisfy the requirement of immediate possession.",w:["The transaction is invalid because physical cash must always be exchanged.","The transaction is invalid because the currencies have different values."],e:"Immediate crediting into a bank account constitutes constructive possession (qabd hukmi), which satisfies the immediate exchange rule in Sarf."},
+{th:"Salam vs Istisna’",q:"A business owner enters into two agreements. The first is to purchase 3,000 kg of specified sugar for delivery in three months, while the second is to order customised machinery that will be manufactured according to agreed specifications. Which combination is correct?",c:"Salam for sugar and Istisna’ for machinery.",w:["Istisna’ for sugar and Salam for machinery.","Murabahah for sugar and Sarf for machinery."],e:"Standardised, fungible goods paid upfront (sugar) suit Bay’ al-Salam. Custom-made manufactured items (machinery) suit Bay’ al-Istisna’."},
+{th:"Bay’ al-Murabahah",q:"A bank purchases a vehicle for RM60,000 and sells it to a customer for RM75,000. The customer later discovers that the bank originally purchased the vehicle for RM55,000. What is the most relevant issue?",c:"The bank must disclose the actual acquisition cost and agreed profit in a Murabahah transaction.",w:["The bank is prohibited from earning a profit in Islamic financing.","The customer must pay the original purchase cost instead of the selling price."],e:"Misrepresenting the true acquisition cost violates the honesty and transparency required in Murabahah."},
+{th:"Bay’ al-Salam",q:"A farmer receives full payment from a wholesaler for 1,000 kg of wheat to be delivered in five months. However, the contract only states the quantity and price without specifying the quality or delivery arrangements. What is the main weakness?",c:"Important specifications and delivery terms are insufficiently defined.",w:["The contract does not allow agricultural products to be sold.","The contract must involve immediate delivery of wheat."],e:"Salam is valid for agricultural goods, but missing quality specifications and delivery terms create unacceptable uncertainty (gharar)."},
+{th:"Bay’ al-Sarf",q:"A customer exchanges RM10,000 into British Pounds. Both parties agree on the exchange rate, but the money changer transfers the Pounds several days after receiving the Ringgit. Why might this transaction be prohibited?",c:"Because the delay in possession may result in Riba al-Nasi’ah.",w:["Because the exchange rate must change every day.","Because foreign currencies cannot be exchanged under Islamic law."],e:"Foreign currencies may be exchanged under Sarf, provided both countervalues are delivered on the spot without delay."},
+{th:"Bay’ al-Istisna’",q:"A property developer agrees to construct a commercial building for a customer. Both parties agree on the total price, construction specifications and completion date, with payment made according to construction progress. Why is this arrangement suitable for Istisna’?",c:"Because Istisna’ permits flexible payment arrangements for manufacturing and construction projects.",w:["Because Istisna’ requires the customer to pay the entire amount before construction begins.","Because Istisna’ is specifically designed for currency exchange."],e:"Istisna’ is designed for construction and manufacturing contracts where payments can be flexibly structured according to progress."},
+{th:"Salam vs Istisna’",q:"An Islamic financial institution plans to finance two customers. The first customer needs financing to purchase agricultural produce that will be delivered in the future, while the second customer wants to construct a factory according to specific requirements. Which contracts should the institution consider?",c:"Salam for agricultural produce and Istisna’ for factory construction.",w:["Murabahah for agricultural produce and Sarf for factory construction.","Musawamah for agricultural produce and Salam for factory construction."],e:"Salam fits future delivery of standardised agricultural produce; Istisna’ fits custom-built construction such as a factory."}
+];
+
+/* ================= 16 ISLANDS & 15 UNIQUE MONSTERS (from PDF) ================= */
+/* Biome IDs: 0=hub/sandstone, 1=desert, 2=jungle, 3=ice, 4=volcanic/ash, 5=oasis/river, 6=storm/reef */
+var HUB={name:"Jazeera al-Souq",cx:40,cy:40,rx:6.2,ry:5.2,dockX:46,dockY:40,dockSide:"e"};
+var ISLANDS=[
+{n:"Ghabn the Haggler",sp:"Goblin",v:"Ghabn (unfair pricing)",inm:"Jazeera al-Ghabn",biome:1,cx:56,cy:40,rx:4.4,ry:3.8,ds:"w",pal:0},
+{n:"Tadlis the Veiled",sp:"Golem",v:"Tadlis (deception)",inm:"Jazeera al-Tadlis",biome:2,cx:55,cy:26,rx:4.5,ry:3.8,ds:"s",pal:1},
+{n:"Gharar the Mist",sp:"Djinn",v:"Gharar (uncertainty)",inm:"Jazeera al-Gharar",biome:3,cx:41,cy:22,rx:4.6,ry:3.8,ds:"s",pal:2},
+{n:"Ma'dum the Hollow",sp:"Mimic",v:"Bay’ al-Ma’dum (non-existent)",inm:"Jazeera al-Ma’dum",biome:1,cx:26,cy:26,rx:4.3,ry:3.7,ds:"e",pal:0},
+{n:"Maysir the Trickster",sp:"Imp",v:"Maysir (gambling)",inm:"Jazeera al-Maysir",biome:4,cx:23,cy:40,rx:4.3,ry:3.7,ds:"e",pal:3},
+{n:"Inah the Coil",sp:"Serpent",v:"Bay’ al-‘Inah (buy-back)",inm:"Jazeera al-‘Inah",biome:5,cx:26,cy:54,rx:4.4,ry:3.7,ds:"n",pal:2},
+{n:"Najasy the Shroud",sp:"Wraith",v:"Najasy (fake bidding)",inm:"Jazeera al-Najasy",biome:3,cx:40,cy:57,rx:4.5,ry:3.8,ds:"n",pal:5},
+{n:"Ihtikar the Hoarder",sp:"Basilisk",v:"Ihtikar (hoarding)",inm:"Jazeera al-Ihtikar",biome:4,cx:56,cy:54,rx:4.8,ry:4.0,ds:"w",pal:6},
+{n:"Fuduli the Swooper",sp:"Harpy",v:"Bay’ al-Fuduli (unauthorised)",inm:"Jazeera al-Fuduli",biome:2,cx:70,cy:32,rx:4.4,ry:3.7,ds:"w",pal:1},
+{n:"Gha'ib the Prowler",sp:"Manticore",v:"Bay’ al-Gha’ib (unseen goods)",inm:"Jazeera al-Gha’ib",biome:1,cx:69,cy:15,rx:4.5,ry:3.8,ds:"s",pal:7},
+{n:"Safaqatayn the Twin",sp:"Chimera",v:"Safaqatayn fi Safqah (two-in-one)",inm:"Jazeera al-Safaqatayn",biome:4,cx:41,cy:9,rx:4.6,ry:3.7,ds:"s",pal:3},
+{n:"Fadl the Tide-Torn",sp:"Kraken",v:"Riba al-Fadl (excess riba)",inm:"Jazeera al-Fadl",biome:6,cx:14,cy:14,rx:4.6,ry:3.8,ds:"e",pal:2},
+{n:"Nasi'ah the Delay",sp:"Drake",v:"Riba al-Nasi’ah (delay riba)",inm:"Jazeera al-Nasi’ah",biome:4,cx:9,cy:38,rx:4.4,ry:3.8,ds:"e",pal:7},
+{n:"Batil the Devourer",sp:"Sea-Leviathan",v:"Akl al-Mal bil-Batil (unjust)",inm:"Jazeera al-Batil",biome:6,cx:13,cy:65,rx:4.7,ry:3.9,ds:"n",pal:5},
+{n:"Al-Mizan Breaker",sp:"Dragon",v:"Riba al-Jahiliyyah (Supreme Boss)",inm:"Jazeera al-Mizan",biome:4,cx:69,cy:67,rx:5.0,ry:4.2,ds:"n",pal:4,boss:true}
+];
+
+var PAL=[
+{b:"#5f9e42",l:"#94cc6a",w:"#3f6f2a",h:"#e8b34a",e:"#c0392b"}, // 0 goblin green
+{b:"#8b7b6b",l:"#c2b4a2",w:"#5c5044",h:"#3c322a",e:"#52d3ff"}, // 1 golem stone
+{b:"#2f8f9a",l:"#9bd8d6",w:"#4fb3b8",h:"#1b4d57",e:"#f0d27a"}, // 2 djinn/kraken/serpent teal
+{b:"#4a4548",l:"#8b7b72",w:"#6a2f2f",h:"#2a2022",e:"#ff5a3c"}, // 3 ash/imp/chimera
+{b:"#a4262c",l:"#e8b34a",w:"#6b1a1f",h:"#e8b34a",e:"#ffe27a"}, // 4 dragon crimson-gold
+{b:"#5e4b7a",l:"#a895c8",w:"#3b2d52",h:"#231933",e:"#9df0ff"}, // 5 wraith/leviathan indigo
+{b:"#487c45",l:"#b8cf7a",w:"#2c5229",h:"#e0c250",e:"#ff7a2a"}, // 6 basilisk emerald-venom
+{b:"#b8622d",l:"#eab06e",w:"#783918",h:"#3d1d0c",e:"#ffe066"}  // 7 manticore/drake bronze-ember
+];
+
+var ARCH=[
+ {n:"Al-Musafir",styles:["Turban","Kufi cap"],type:"m"},
+ {n:"Al-Musafirah",styles:["Hijab","Hijab with face veil (niqab)"],type:"f"},
+ {n:"Traveller",styles:["Hooded cloak","Hood with scarf"],type:"n"}
+];
+var ROBES=["#1f8a58","#1f4f8f","#d79a1c","#a4262c"];
+var EMOTES=["","Salam!","Ahoy!","Nice!","Let’s sail!","Splash!"];
+
+/* ================= STATE ================= */
+var TS=16,MW=80,MH=80,VW=256,VH=192,WW=MW*TS,WH=MH*TS,START={x:HUB.cx,y:HUB.cy};
+var $=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var cv=$("cv"),ctx=cv.getContext("2d"),bcv=$("bcv"),bctx=bcv.getContext("2d");
+/* Tiles: 0=water, 1=sand, 2=hub stone, 3=jungle grass, 4=ice, 5=volcanic ash, 6=dock wood, 7=oasis grass */
+var tiles=new Uint8Array(MW*MH),landMask=new Uint8Array(MW*MH),solid=new Uint8Array(MW*MH),dsolid=new Uint8Array(MW*MH);
+var decor=[],lanterns=[],beacons=[],mm=null,monsters=[],docks=[];
+var OBJS=[{id:"board",x:HUB.cx+2,y:HUB.cy-1,w:1,h:1,label:"the Quest Board"},{id:"fountain",x:HUB.cx-2,y:HUB.cy+1,w:2,h:2,label:"the fountain"}];
+var me={arch:0,style:0,robe:ROBES[0],name:"Musafir"};
+var P={x:START.x*TS+8,y:START.y*TS+8,dir:0,mv:false,inBoat:false};
+var state="load",mode="lobby",joined=false,keys={},target=null,lastTs=0,clock=0,elapsed=0,motes=[],drops=[],wakes=[];
+var G={score:0,lives:3,def:0,right:0,wrong:0};
+var bt=null,emoteId=0,emoteT=0,emIdx=0,elapsedWorld=0,emoteUntil=0;
+
+function hs(x,y,s){var h=Math.imul(x+1,374761393)^Math.imul(y+7,668265263)^Math.imul(s+13,2147483647);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function ci(v,a,b){v=Math.round(+v);if(!(v>=a))return a;return v>b?b:v}
+
+/* ================= AUDIO ================= */
+var AC=null,sfxG=null,musG=null,noiseBuf=null,musOn=true,musVol=.5,sfxVol=.6,mTimer=null,mNext=0,mStep=0;
+function ensureAC(){
+  if(AC)return AC;
+  try{
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    sfxG=AC.createGain();sfxG.gain.value=sfxVol*sfxVol;sfxG.connect(AC.destination);
+    musG=AC.createGain();musG.gain.value=0;musG.connect(AC.destination);
+    var nb=AC.createBuffer(1,Math.floor(AC.sampleRate*.3),AC.sampleRate),d=nb.getChannelData(0);
+    for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;noiseBuf=nb;
+  }catch(e){AC=null}
+  return AC;
+}
+function tone(f,d,type,vol,delay){
+  if(!ensureAC()||sfxVol<=0)return;
+  try{var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);
+    o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(sfxG);o.start(t);o.stop(t+d)}catch(e){}
+}
+var sfx={
+  ok:function(){tone(660,.14,"sine",.14,0);tone(880,.14,"sine",.14,.1);tone(1320,.28,"sine",.14,.2)},
+  bad:function(){tone(110,.35,"square",.14,0);tone(80,.35,"square",.12,.12)},
+  open:function(){tone(440,.1,"triangle",.12,0);tone(587,.14,"triangle",.12,.08)},
+  win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.3,"triangle",.14,i*.16)})},
+  lose:function(){[392,330,262,196].forEach(function(f,i){tone(f,.35,"sawtooth",.1,i*.2)})},
+  pop:function(){tone(880,.08,"sine",.1,0);tone(1175,.1,"sine",.08,.05)},
+  splash:function(){tone(500,.08,"sine",.08,0);tone(700,.1,"sine",.07,.06);tone(420,.12,"sine",.06,.12)},
+  board:function(){tone(260,.09,"triangle",.11,0);tone(390,.12,"triangle",.11,.07)}
+};
+var NF=[293.66,311.13,369.99,392.00,440.00,466.16,523.25,587.33,622.25,739.99,783.99];
+var MEL=[4,-1,-1,4,5,4,3,-1, 2,-1,1,-1,0,-1,-1,-1, 0,1,2,3,4,-1,3,2, 1,-1,0,-1,-1,-1,-1,-1,
+         7,-1,6,5,4,-1,5,6, 7,-1,8,-1,9,-1,8,7, 6,5,4,3,2,3,4,-1, 1,-1,0,-1,-1,-1,-1,-1];
+var ROOT=[146.83,146.83,155.56,146.83,130.81,146.83,155.56,146.83],ST=60/104/2;
+var PERC=["D","T",null,"T","D","g","T",null];
+function musLevel(){if(musG)musG.gain.setTargetAtTime(musOn?musVol*musVol*.9:0,AC.currentTime,.08)}
+function ney(f,t,dur){
+  var o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),fl=AC.createBiquadFilter(),g=AC.createGain();
+  o.type="sine";o.frequency.value=f;l.frequency.value=5.2;lg.gain.value=3;l.connect(lg);lg.connect(o.frequency);
+  fl.type="lowpass";fl.frequency.value=2600;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.14,t+.07);g.gain.setValueAtTime(.12,t+dur*.6);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(fl);fl.connect(g);g.connect(musG);o.start(t);l.start(t);o.stop(t+dur+.05);l.stop(t+dur+.05);
+}
+function oud(f,t){
+  var o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();
+  o.type="sawtooth";o.frequency.value=f;fl.type="lowpass";fl.frequency.value=950;fl.Q.value=1.5;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.17,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+  o.connect(fl);fl.connect(g);g.connect(musG);o.start(t);o.stop(t+.55);
+}
+function dum(t){
+  var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(52,t+.14);
+  g.gain.setValueAtTime(.38,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g);g.connect(musG);o.start(t);o.stop(t+.26);
+}
+function tak(t,v){
+  var s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;fl.type="bandpass";fl.frequency.value=2900;fl.Q.value=1.2;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);s.connect(fl);fl.connect(g);g.connect(musG);s.start(t);s.stop(t+.09);
+}
+function playStep(s,t){
+  var b=Math.floor(s/8),k=s%8,n=MEL[s],r=ROOT[b];
+  if(n>=0){var rests=0;while(rests<3&&MEL[(s+1+rests)%64]<0)rests++;ney(NF[n],t,ST*(1+rests*.85));}
+  if(k===0)oud(r,t);else if(k===2)oud(r*1.5,t);else if(k===3)oud(r*2,t);else if(k===4)oud(r,t);else if(k===6)oud(r*1.5,t);
+  var p=PERC[k];if(p==="D")dum(t);else if(p==="T")tak(t,.1);else if(p==="g")tak(t,.04);
+}
+function sched(){
+  if(!AC)return;
+  if(mNext<AC.currentTime-1)mNext=AC.currentTime+.1;
+  while(mNext<AC.currentTime+.5){playStep(mStep%64,mNext);mNext+=ST;mStep++}
+}
+function musicStart(){
+  if(!ensureAC())return;
+  if(AC.state==="suspended")AC.resume();
+  if(!mTimer){
+    [[73.42,.06],[110,.035]].forEach(function(d){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=d[0];g.gain.value=d[1];o.connect(g);g.connect(musG);o.start()});
+    mNext=AC.currentTime+.15;mStep=0;mTimer=setInterval(sched,100);
+  }
+  musLevel();
+}
+function syncAudioUI(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vrange"),function(r){r.value=Math.round(musVol*100)});
+  Array.prototype.forEach.call(document.querySelectorAll(".srange"),function(r){r.value=Math.round(sfxVol*100)});
+  Array.prototype.forEach.call(document.querySelectorAll(".mbtn"),function(b){b.textContent="♪ Music: "+(musOn?"on":"off")});
+  $("hMus").textContent=musOn?"♪":"×";
+}
+Array.prototype.forEach.call(document.querySelectorAll(".vrange"),function(r){r.addEventListener("input",function(){musVol=r.value/100;if(musVol>0&&!musOn)musOn=true;musicStart();musLevel();syncAudioUI()})});
+Array.prototype.forEach.call(document.querySelectorAll(".srange"),function(r){r.addEventListener("input",function(){sfxVol=r.value/100;if(sfxG)sfxG.gain.value=sfxVol*sfxVol;syncAudioUI();sfx.pop()})});
+Array.prototype.forEach.call(document.querySelectorAll(".mbtn"),function(b){b.addEventListener("click",toggleMusic)});
+function toggleMusic(){musOn=!musOn;musicStart();musLevel();syncAudioUI()}
+$("hMus").onclick=toggleMusic;
+window.addEventListener("pointerdown",function f(){musicStart();window.removeEventListener("pointerdown",f)});
+window.addEventListener("keydown",function f(){musicStart();window.removeEventListener("keydown",f)});
+
+/* ================= ONLINE LOBBY (Firebase Realtime Database) ================= */
+var FIREBASE_DB_URL = "https://muamalat-dragon-quest-default-rtdb.asia-southeast1.firebasedatabase.app";
+var myPeerId = "p_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+var netMode = "none", room = null, fbRef = null, fbLbRef = null, globalLb = [], bc = null, peerMap = {}, remote = {}, lastSent = {}, sendT = 0;
+
+function netInit(){
+  if (FIREBASE_DB_URL && FIREBASE_DB_URL.indexOf("https://") === 0) {
+    loadFirebase();
+  } else if (typeof BroadcastChannel !== "undefined") {
+    initBroadcast();
+  } else {
+    netMode = "offline"; netUI();
+  }
+}
+function loadFirebase(){
+  netMode = "connecting"; netUI();
+  var s1 = document.createElement("script");
+  s1.src = "https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js";
+  s1.onload = function(){
+    var s2 = document.createElement("script");
+    s2.src = "https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js";
+    s2.onload = function(){
+      try {
+        var app = firebase.apps.length ? firebase.app() : firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
+        var db = firebase.database(app);
+        fbRef = db.ref("muamalat_lobby/players");
+        fbLbRef = db.ref("muamalat_lobby/leaderboard");
+        room = { connected: function(){ return netMode === "firebase"; } };
+        db.ref(".info/connected").on("value", function(snap){
+          netMode = snap.val() ? "firebase" : "connecting";
+          if (snap.val() && joined) {
+            fbRef.child(myPeerId).onDisconnect().remove();
+            pub(true);
+          }
+          netUI();
+        });
+        fbRef.on("value", function(snap){
+          var val = snap.val() || {}, now = Date.now();
+          peerMap = {};
+          Object.keys(val).forEach(function(id){
+            if (id === myPeerId) return;
+            var p = val[id];
+            if (p && typeof p.nm === "string" && p.nm.length > 0 && (!p.ts || now - p.ts < 60000)) {
+              peerMap[id] = p;
+            }
+          });
+          netUI();
+        });
+        fbLbRef.orderByChild("s").limitToLast(20).on("value", function(snap){
+          var val = snap.val() || {}, arr = [];
+          Object.keys(val).forEach(function(k){ arr.push(val[k]); });
+          arr.sort(function(a, b){ return b.s - a.s || a.t - b.t; });
+          globalLb = arr.slice(0, 10);
+          if (!$("s-lb").hidden) showLb();
+        });
+      } catch(e) { netMode = "offline"; room = null; netUI(); }
+    };
+    s2.onerror = function(){ netMode = "offline"; room = null; netUI(); };
+    document.head.appendChild(s2);
+  };
+  s1.onerror = function(){ netMode = "offline"; room = null; netUI(); };
+  document.head.appendChild(s1);
+}
+function initBroadcast(){
+  bc = new BroadcastChannel("muamalat-island-quest-lobby");
+  netMode = "local"; room = { connected: function(){ return true; } };
+  bc.onmessage = function(ev){
+    var m = ev.data;
+    if (!m || m.id === myPeerId) return;
+    if (m.type === "leave") { delete peerMap[m.id]; }
+    else if (m.type === "presence" && m.data && m.data.nm) {
+      m.data.ts = Date.now(); peerMap[m.id] = m.data;
+      if (joined && m.reply) bc.postMessage({ type: "presence", id: myPeerId, data: currentPayload(), reply: false });
+    }
+    netUI();
+  };
+  setInterval(function(){
+    var now = Date.now(), ch = false;
+    Object.keys(peerMap).forEach(function(id){ if (now - (peerMap[id].ts || 0) > 15000) { delete peerMap[id]; ch = true; } });
+    if (ch) netUI();
+  }, 4000);
+  window.addEventListener("beforeunload", leaveIsland);
+  netUI();
+}
+function currentPayload(){
+  return {
+    nm: me.name, ar: me.arch, st: me.style, rb: ROBES.indexOf(me.robe),
+    x: Math.round(P.x), y: Math.round(P.y), d: P.dir, mv: P.mv ? 1 : 0, bt: P.inBoat ? 1 : 0,
+    md: modeCode(), df: G.def, sc: G.score, em: emoteId, et: emoteT, ts: Date.now()
+  };
+}
+function others(){ return Object.keys(peerMap).map(function(id){ return { peer: id, presence: peerMap[id] }; }); }
+function onlineN(){ return others().length + (joined ? 1 : 0); }
+function netUI(){
+  var t, n = onlineN();
+  if (netMode === "firebase") t = "Online: " + n + " voyager" + (n === 1 ? "" : "s") + " in the archipelago";
+  else if (netMode === "connecting") t = "Connecting to the archipelago…";
+  else if (netMode === "local") t = "Local tab lobby (" + n + " open)";
+  else t = "Offline: playing solo";
+  $("netChip").textContent = t;
+  $("hOnline").textContent = (netMode === "firebase" || netMode === "local") ? ("Online: " + n) : "Solo";
+  var nn = $("netNote");
+  if (joined && netMode === "offline") { nn.hidden = false; nn.textContent = "Solo mode"; }
+  else if (joined && netMode === "local") { nn.hidden = false; nn.textContent = "Local multi-tab mode"; }
+  else nn.hidden = true;
+  if (!$("players").hidden) renderPlayers();
+}
+function modeCode(){ return state === "battle" ? 2 : (mode === "quest" ? 1 : 0); }
+function pub(force){
+  if (!joined) return;
+  var now = performance.now();
+  if (!force && now - sendT < 110) return;
+  var q = currentPayload(), ch = false;
+  for (var k in q) { if (k !== "ts" && lastSent[k] !== q[k]) { ch = true; break; } }
+  if (!ch && !force) return;
+  sendT = now;
+  for (var k2 in q) lastSent[k2] = q[k2];
+  if (netMode === "firebase" && fbRef) fbRef.child(myPeerId).set(q).catch(function(){});
+  else if (netMode === "local" && bc) bc.postMessage({ type: "presence", id: myPeerId, data: q, reply: !!force });
+}
+function leaveIsland(){
+  joined = false;
+  if (netMode === "firebase" && fbRef) fbRef.child(myPeerId).remove().catch(function(){});
+  if (netMode === "local" && bc) bc.postMessage({ type: "leave", id: myPeerId });
+  lastSent = {}; peerMap = {}; remote = {}; netUI();
+}
+function syncRemote(dt){
+  var seen = {}, nowp = performance.now();
+  others().forEach(function(p){
+    var q = p.presence, id = p.peer; seen[id] = 1;
+    var r = remote[id] || (remote[id] = { x: ci(q.x, 0, WW), y: ci(q.y, 0, WH), lastEt: 0, em: 0, eu: 0 });
+    r.tx = ci(q.x, 0, WW); r.ty = ci(q.y, 0, WH);
+    r.nm = String(q.nm).slice(0, 14); r.ar = ci(q.ar, 0, 2); r.st = ci(q.st, 0, 1); r.rb = ci(q.rb, 0, 3);
+    r.d = ci(q.d, 0, 3); r.mv = q.mv ? 1 : 0; r.bt = q.bt ? 1 : 0;
+    r.md = ci(q.md, 0, 2); r.df = ci(q.df, 0, 15); r.sc = ci(q.sc, 0, 1500);
+    if (q.et !== r.lastEt) { r.lastEt = q.et; if (q.em) { r.em = ci(q.em, 1, 5); r.eu = nowp + 3500; } }
+  });
+  for (var id in remote) { if (!seen[id]) delete remote[id]; }
+  for (var id2 in remote) {
+    var r2 = remote[id2], k = Math.min(1, dt * 10);
+    r2.x += (r2.tx - r2.x) * k; r2.y += (r2.ty - r2.y) * k;
+  }
+}
+function renderPlayers(){
+  var b = $("plBody"); b.innerHTML = "";
+  var list = [];
+  if (joined) list.push({ nm: me.name + " (you)", ar: me.arch, bt: P.inBoat, md: modeCode(), df: G.def, sc: G.score });
+  others().forEach(function(p){
+    var q = p.presence;
+    list.push({ nm: String(q.nm).slice(0, 14), ar: ci(q.ar, 0, 2), bt: !!q.bt, md: ci(q.md, 0, 2), df: ci(q.df, 0, 15), sc: ci(q.sc, 0, 1500) });
+  });
+  $("plTitle").textContent = "Players online: " + list.length;
+  if (!list.length) { b.appendChild(el("p", null, "No one else is sailing right now.")); return; }
+  var col = ["#2fae74", "#f0b83c", "#e0505a"], txt = ["At Hub", "Voyaging", "In battle"];
+  list.forEach(function(p){
+    var d = el("div", "pl"), dot = el("span", "dot"); dot.style.background = col[p.md]; d.appendChild(dot);
+    d.appendChild(el("span", "nm", p.nm));
+    d.appendChild(el("span", "muted", "· " + ARCH[p.ar].n + (p.bt ? " (Sailing)" : "")));
+    d.appendChild(el("span", "st", txt[p.md] + (p.md > 0 ? ": " + p.df + "/15 · " + p.sc + " pts" : "")));
+    b.appendChild(d);
+  });
+}
+
+/* ================= ARCHIPELAGO WORLD BUILD ================= */
+function biomeTile(b){
+  if(b===0)return 2; // hub stone
+  if(b===1)return 1; // desert sand
+  if(b===2)return 3; // jungle grass
+  if(b===3)return 4; // ice
+  if(b===4)return 5; // volcanic ash
+  if(b===5)return 7; // oasis
+  return 1; // reef sand
+}
+function addDock(cx,cy,rx,ry,side,name){
+  var dx=0,dy=0,wx=cx,wy=cy;
+  if(side==="e"){dx=1;wx=Math.round(cx+rx)}
+  else if(side==="w"){dx=-1;wx=Math.round(cx-rx)}
+  else if(side==="s"){dy=1;wy=Math.round(cy+ry)}
+  else{dy=-1;wy=Math.round(cy-ry)}
+  for(var s=-1;s<=2;s++){
+    var tx=wx+dx*s,ty=wy+dy*s;
+    if(tx>=0&&ty>=0&&tx<MW&&ty<MH){tiles[ty*MW+tx]=6;landMask[ty*MW+tx]=1;solid[ty*MW+tx]=0}
+  }
+  var sx=wx+dx*2,sy=wy+dy*2;
+  docks.push({x:sx,y:sy,lx:wx-dx,ly:wy-dy,side:side,name:name});
+}
+function build(){
+  var x,y,i;
+  tiles.fill(0);landMask.fill(0);solid.fill(0);decor=[];lanterns=[];beacons=[];docks=[];
+  // Hub island: Jazeera al-Souq
+  for(y=0;y<MH;y++)for(x=0;x<MW;x++){
+    var d=Math.pow((x-HUB.cx)/HUB.rx,2)+Math.pow((y-HUB.cy)/HUB.ry,2)+hs(x,y,3)*.12;
+    if(d<1){tiles[y*MW+x]=d<.62?2:1;landMask[y*MW+x]=1}
+  }
+  // Hub decorations
+  addDock(HUB.cx,HUB.cy,HUB.rx,HUB.ry,"e",HUB.name);
+  addDock(HUB.cx,HUB.cy,HUB.rx,HUB.ry,"w",HUB.name);
+  addDock(HUB.cx,HUB.cy,HUB.rx,HUB.ry,"n",HUB.name);
+  addDock(HUB.cx,HUB.cy,HUB.rx,HUB.ry,"s",HUB.name);
+  decor.push({t:"board",x:HUB.cx+2,y:HUB.cy-1});solid[(HUB.cy-1)*MW+(HUB.cx+2)]=1;
+  decor.push({t:"fountain",x:HUB.cx-2,y:HUB.cy+1});
+  for(y=HUB.cy+1;y<HUB.cy+3;y++)for(x=HUB.cx-2;x<HUB.cx;x++)solid[y*MW+x]=1;
+  decor.push({t:"stall",x:HUB.cx-4,y:HUB.cy-3,c:"#b3262e"});solid[(HUB.cy-3)*MW+(HUB.cx-4)]=1;solid[(HUB.cy-3)*MW+(HUB.cx-3)]=1;
+  decor.push({t:"stall",x:HUB.cx+2,y:HUB.cy-3,c:"#1f4f8f"});solid[(HUB.cy-3)*MW+(HUB.cx+2)]=1;solid[(HUB.cy-3)*MW+(HUB.cx+3)]=1;
+  decor.push({t:"dome",x:HUB.cx-1,y:HUB.cy-5});
+  for(y=HUB.cy-5;y<HUB.cy-3;y++)for(x=HUB.cx-1;x<HUB.cx+1;x++)solid[y*MW+x]=1;
+  [[HUB.cx-1,HUB.cy],[HUB.cx+1,HUB.cy],[HUB.cx,HUB.cy+2],[HUB.cx+5,HUB.cy],[HUB.cx-5,HUB.cy]].forEach(function(l){lanterns.push({x:l[0]*TS+8,y:l[1]*TS+8})});
+
+  // 15 Challenge Islands
+  monsters=ISLANDS.map(function(d,idx){
+    var btTile=biomeTile(d.biome);
+    for(var yy=Math.max(1,Math.floor(d.cy-d.ry-1));yy<=Math.min(MH-2,Math.ceil(d.cy+d.ry+1));yy++){
+      for(var xx=Math.max(1,Math.floor(d.cx-d.rx-1));xx<=Math.min(MW-2,Math.ceil(d.cx+d.rx+1));xx++){
+        var dd=Math.pow((xx-d.cx)/d.rx,2)+Math.pow((yy-d.cy)/d.ry,2)+hs(xx,yy,idx+10)*.14;
+        if(dd<1){
+          tiles[yy*MW+xx]=dd>.78?(d.biome===3?4:1):btTile;
+          landMask[yy*MW+xx]=1;
+        }
+      }
+    }
+    addDock(d.cx,d.cy,d.rx,d.ry,d.ds,d.inm);
+    beacons.push({i:idx,x:(d.cx-2)*TS+8,y:(d.cy-1)*TS+8});
+    // Biome props
+    for(var p=0;p<6;p++){
+      var px=Math.round(d.cx+(hs(p,idx,21)-.5)*d.rx*1.4),py=Math.round(d.cy+(hs(p,idx,31)-.5)*d.ry*1.4);
+      if(px<1||py<1||px>=MW-1||py>=MH-1)continue;
+      if(Math.hypot(px-d.cx,py-d.cy)<1.8||tiles[py*MW+px]===0||tiles[py*MW+px]===6)continue;
+      if(d.biome===2||d.biome===5||d.biome===1)decor.push({t:"palm",x:px,y:py});
+      else if(d.biome===4)decor.push({t:p%2?"vent":"rock",x:px,y:py});
+      else decor.push({t:"rock",x:px,y:py});
+    }
+    var sz=d.boss?2:2;
+    return {i:idx,n:d.n,sp:d.sp,v:d.v,inm:d.inm,biome:d.biome,cx:d.cx,cy:d.cy,x:d.cx-1,y:d.cy-1,s:sz,pal:PAL[d.pal],boss:!!d.boss,alive:true,cool:0};
+  });
+
+  // Minimap
+  mm=document.createElement("canvas");mm.width=MW;mm.height=MH;var m=mm.getContext("2d");
+  var col=["#216ca3","#e2c27a","#cdb98f","#4e9a51","#c8e7f2","#4c3a34","#9a6b3e","#63b55a"];
+  for(y=0;y<MH;y++)for(x=0;x<MW;x++){m.fillStyle=col[tiles[y*MW+x]];m.fillRect(x,y,1,1)}
+  for(i=0;i<36;i++)motes.push({x:Math.random()*VW,y:Math.random()*VH,v:4+Math.random()*7,s:Math.random()<.3?2:1});
+  setMonsterSolid();
+}
+function setMonsterSolid(){
+  dsolid.fill(0);
+  monsters.forEach(function(d){if(!d.alive)return;for(var yy=d.y;yy<d.y+d.s;yy++)for(var xx=d.x;xx<d.x+d.s;xx++)dsolid[yy*MW+xx]=1});
+}
+
+/* ================= DRAWING ================= */
+var OUT="#1b1410";
+function outlined(c,rects,ox,oy){
+  var k,r,offs=[[1,0],[-1,0],[0,1],[0,-1]];c.fillStyle=OUT;
+  for(var o=0;o<4;o++)for(k=0;k<rects.length;k++){r=rects[k];c.fillRect(ox+r[0]+offs[o][0],oy+r[1]+offs[o][1],r[2],r[3])}
+  for(k=0;k<rects.length;k++){r=rects[k];c.fillStyle=r[4];c.fillRect(ox+r[0],oy+r[1],r[2],r[3])}
+}
+function charRects(o,dir,step){
+  var R=[],robe=o.robe,sk="#e8b98a",tr="#e8b34a",leg=step?1:0;
+  R.push([-3,-5+leg,2,5-leg,"#3a2c24"],[1,-5+(1-leg),2,5-(1-leg),"#3a2c24"]);
+  R.push([-4,-12,8,8,robe],[-5,-11,1,5,robe],[4,-11,1,5,robe],[-5,-5,10,2,tr],[-4,-8,8,1,tr]);
+  R.push([-3,-18,6,6,sk]);
+  var a=ARCH[o.arch],st=o.style;
+  if(a.type==="m"){if(st===0){R.push([-4,-21,8,4,"#f4efe0"],[-3,-23,6,2,"#f4efe0"])}else{R.push([-3,-20,6,3,"#f4efe0"])}}
+  else if(a.type==="f"){
+    R.push([-4,-20,8,4,robe],[-4,-17,2,8,robe],[2,-17,2,8,robe],[-4,-12,8,1,tr]);
+    if(st===1&&dir!==1)R.push([-2,-15,4,3,robe]);
+  }else{
+    R.push([-4,-20,8,5,"#7a6a52"],[-4,-16,2,6,"#7a6a52"],[2,-16,2,6,"#7a6a52"]);
+    if(st===1&&dir!==1)R.push([-2,-14,4,2,"#b3262e"]);
+  }
+  if(dir!==1){
+    var vis=!(a.type==="f"&&st===1);
+    if(vis){R.push(dir===0?[-2,-15,1,1,OUT]:(dir===2?[-3,-15,1,1,OUT]:[2,-15,1,1,OUT]));if(dir===0)R.push([1,-15,1,1,OUT])}
+    else{R.push([-2,-16,1,1,OUT],[1,-16,1,1,OUT])}
+  }
+  return R;
+}
+function drawBoat(c,x,y,dir,robe,bob){
+  var R=[
+    [-11,-2,22,5,"#7a4c25"],[-9,3,18,3,"#5e3819"],[-12,-4,24,2,"#9e6835"],
+    [-1,-19,2,16,"#5e3819"]
+  ];
+  var sx=dir===2?-8:1;
+  R.push([sx,-17,8,10,"#f6ecd0"],[sx+1,-15,6,2,robe||"#1f8a58"]);
+  c.fillStyle="rgba(255,255,255,.32)";c.fillRect(x-12,y+5,24,2);
+  outlined(c,R,x,y-bob);
+}
+function drawChar(c,x,y,o,dir,step,bob,inBoat){
+  if(inBoat){drawBoat(c,x,y,dir,o.robe,bob);return}
+  c.fillStyle="rgba(0,0,0,.25)";c.fillRect(x-5,y-1,10,3);
+  outlined(c,charRects(o,dir,step),x,y-bob);
+}
+function plate(x,y,name,md,you){
+  ctx.font="bold 7px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  var w=Math.ceil(ctx.measureText(name).width)+12,X=Math.round(x-w/2),Y=Math.round(y-37);
+  ctx.fillStyle=you?"rgba(215,154,28,.92)":"rgba(10,10,20,.72)";ctx.fillRect(X,Y,w,10);
+  ctx.fillStyle=["#2fae74","#f0b83c","#e0505a"][md];ctx.fillRect(X+2,Y+3,4,4);
+  ctx.fillStyle=you?"#1b1410":"#ffffff";ctx.fillText(name,Math.round(x)+3,Y+5);
+}
+function bubble(x,y,text){
+  ctx.font="bold 7px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  var w=Math.ceil(ctx.measureText(text).width)+8,X=Math.round(x-w/2),Y=Math.round(y-52);
+  ctx.fillStyle=OUT;ctx.fillRect(X-1,Y-1,w+2,12);ctx.fillStyle="#fff8dc";ctx.fillRect(X,Y,w,10);
+  ctx.fillStyle=OUT;ctx.fillRect(Math.round(x)-1,Y+10,3,2);ctx.fillText(text,Math.round(x),Y+5);
+}
+
+/* ================= 15 UNIQUE MONSTER SPRITES ================= */
+function monsterRects(d,t){
+  var p=d.pal,br=reduce?0:Math.round(Math.sin(t*2.4)),sp=d.sp,R=[];
+  if(sp==="Goblin"){
+    R.push([12,24,4,5,p.b],[18,24,4,5,p.b],[10,15,14,10,p.b],[12,17,10,5,p.l],[9,8+br,16,8,p.b],[5,10+br,4,3,p.b],[25,10+br,4,3,p.b],[12,10+br,3,2,p.e],[19,10+br,3,2,p.e],[14,14+br,6,1,"#fff"],[24,14,3,12,"#8a5a2b"],[23,12,5,3,p.h]);
+  }else if(sp==="Golem"){
+    R.push([7,24,7,6,p.w],[20,24,7,6,p.w],[6,10+br,22,15,p.b],[1,12+br,5,11,p.b],[28,12+br,5,11,p.b],[10,4+br,14,7,p.l],[13,6+br,3,2,p.e],[19,6+br,3,2,p.e],[11,15+br,12,4,p.w]);
+  }else if(sp==="Djinn"){
+    R.push([15,24,4,5,p.w],[12,20,10,5,p.b],[9,11+br,16,10,p.b],[11,4+br,12,8,p.l],[5,11+br,4,6,p.b],[25,11+br,4,6,p.b],[13,6+br,2,2,p.e],[19,6+br,2,2,p.e],[13,1+br,8,3,p.h]);
+  }else if(sp==="Mimic"){
+    R.push([6,15,22,13,p.b],[8,11+br,18,5,p.l],[6,9+br,22,3,p.h],[9,15,3,3,"#fff"],[15,15,3,3,"#fff"],[21,15,3,3,"#fff"],[12,19,10,3,p.e],[14,22,6,3,p.w]);
+  }else if(sp==="Imp"){
+    R.push([12,24,3,5,p.b],[19,24,3,5,p.b],[11,14,12,10,p.b],[5,9+br,6,7,p.w],[23,9+br,6,7,p.w],[11,7+br,12,8,p.b],[10,3+br,2,4,p.h],[22,3+br,2,4,p.h],[13,10+br,2,2,p.e],[19,10+br,2,2,p.e],[26,18,6,2,p.w]);
+  }else if(sp==="Serpent"){
+    R.push([6,23,20,5,p.b],[4,19,8,5,p.b],[19,16,8,8,p.b],[14,10+br,8,7,p.b],[18,5+br,11,6,p.l],[25,6+br,2,2,p.e],[29,8+br,4,1,"#ff4444"],[20,2+br,2,3,p.h]);
+  }else if(sp==="Wraith"){
+    R.push([8,23,5,6,p.w],[15,24,4,6,p.w],[21,22,5,6,p.w],[7,11+br,20,13,p.b],[10,4+br,14,9,p.l],[13,7+br,3,2,p.e],[19,7+br,3,2,p.e],[25,10+br,6,2,"#aaa"]);
+  }else if(sp==="Basilisk"){
+    R.push([6,24,22,5,p.b],[6,18,9,7,p.b],[10,12,9,7,p.b],[14,4+br,11,9,p.b],[12,2+br,3,4,p.h],[16,1+br,3,4,p.h],[21,6+br,3,2,p.e],[25,9+br,5,2,p.l],[26,11+br,2,3,"#fff"]);
+  }else if(sp==="Harpy"){
+    R.push([12,24,3,5,p.h],[19,24,3,5,p.h],[11,13,12,11,p.b],[2,8+br,9,9,p.w],[23,8+br,9,9,p.w],[11,5+br,12,8,p.l],[14,8+br,2,2,p.e],[19,8+br,2,2,p.e],[16,11+br,3,2,p.h]);
+  }else if(sp==="Manticore"){
+    R.push([8,23,4,6,p.b],[21,23,4,6,p.b],[8,13,17,11,p.b],[3,11+br,5,10,p.w],[1,7+br,4,4,p.e],[22,6+br,9,8,p.l],[25,8+br,2,2,p.e],[22,3+br,8,3,p.h]);
+  }else if(sp==="Chimera"){
+    R.push([8,23,4,6,p.b],[21,23,4,6,p.b],[8,13,17,10,p.b],[4,7+br,8,7,p.l],[21,7+br,9,7,p.w],[6,9+br,2,2,p.e],[25,9+br,2,2,p.e],[14,4+br,6,9,p.h]);
+  }else if(sp==="Kraken"){
+    R.push([2,24,6,4,p.b],[8,22,5,7,p.w],[14,23,5,6,p.b],[20,22,5,7,p.w],[26,24,6,4,p.b],[9,12+br,16,11,p.b],[10,4+br,14,9,p.l],[12,13+br,3,3,p.e],[19,13+br,3,3,p.e]);
+  }else if(sp==="Drake"){
+    R.push([2,19,8,4,p.b],[9,12,16,11,p.b],[10,23,4,5,p.b],[20,23,4,5,p.b],[8,6+br,9,6,p.w],[22,8+br,6,6,p.b],[25,4+br,7,6,p.l],[29,6+br,2,2,p.e]);
+  }else if(sp==="Sea-Leviathan"){
+    R.push([2,23,28,5,p.b],[4,17,8,6,p.w],[13,13+br,8,10,p.b],[18,5+br,10,8,p.l],[25,7+br,3,2,p.e],[28,10+br,5,2,"#fff"],[11,6+br,4,6,p.h]);
+  }else{ // Dragon (Supreme Boss)
+    R.push([2,18,8,4,p.b],[-2,20,6,3,p.b],[-5,19,4,2,p.b]);
+    R.push([9,2+br,3,10,p.w],[12,0+br,3,12,p.w],[15,3+br,3,9,p.w]);
+    R.push([8,12,18,12,p.b],[10,19,14,5,p.l]);
+    R.push([10,24,4,5,p.b],[21,24,4,5,p.b],[10,28,5,1,p.h],[21,28,5,1,p.h]);
+    R.push([23,8,5,8,p.b],[24,3+br,8,7,p.b],[30,6+br,4,3,p.b],[25,0+br,2,4,p.h],[29,0+br,2,4,p.h],[29,5+br,2,2,p.e],[31,9+br,1,1,"#ffffff"]);
+  }
+  return R;
+}
+function drawMonster(c,d,x,y,t,scale,alpha,xo){
+  c.save();c.globalAlpha=alpha==null?1:alpha;c.translate(Math.round(x+(xo||0)),Math.round(y));c.scale(scale,scale);
+  outlined(c,monsterRects(d,t),0,0);c.restore();
+}
+function drawTile(x,y,cx,cy){
+  var t=tiles[y*MW+x],X=x*TS-cx,Y=y*TS-cy,r=hs(x,y,5);
+  if(t===0){
+    ctx.fillStyle="#216ca3";ctx.fillRect(X,Y,TS,TS);
+    var w=reduce?0:Math.floor(clock*2);
+    if((x*3+y*5+w)%7===0){ctx.fillStyle="#4da4dc";ctx.fillRect(X+3,Y+6,7,1)}
+    if((x*5+y*2+w)%11===0){ctx.fillStyle="#7ec8f0";ctx.fillRect(X+8,Y+12,4,1)}
+  }else if(t===1){
+    ctx.fillStyle="#e2c27a";ctx.fillRect(X,Y,TS,TS);
+    if(r<.35){ctx.fillStyle="#d1ad62";ctx.fillRect(X+Math.floor(r*40)%12,Y+Math.floor(r*90)%12,2,1)}
+  }else if(t===2){
+    ctx.fillStyle="#cdb98f";ctx.fillRect(X,Y,TS,TS);ctx.fillStyle="#b39c70";ctx.fillRect(X,Y+7,TS,1);
+    ctx.fillRect(X+((y%2)?4:11),Y,1,7);ctx.fillRect(X+((y%2)?11:4),Y+8,1,8);
+  }else if(t===3){
+    ctx.fillStyle="#4e9a51";ctx.fillRect(X,Y,TS,TS);if(r<.4){ctx.fillStyle="#3a7d3d";ctx.fillRect(X+Math.floor(r*40)%12,Y+Math.floor(r*80)%12,2,2)}
+  }else if(t===4){
+    ctx.fillStyle="#c8e7f2";ctx.fillRect(X,Y,TS,TS);if(r<.4){ctx.fillStyle="#eefaff";ctx.fillRect(X+3,Y+5,6,1)}
+  }else if(t===5){
+    ctx.fillStyle="#4d3c37";ctx.fillRect(X,Y,TS,TS);
+    if(r<.5){ctx.fillStyle="#2a1f1c";ctx.fillRect(X+2,Y+3,7,1)}
+    if(r>.92){ctx.fillStyle="#c0392b";ctx.fillRect(X+6,Y+6,2,1)}
+  }else if(t===6){
+    ctx.fillStyle="#216ca3";ctx.fillRect(X,Y,TS,TS);
+    ctx.fillStyle="#8a6238";ctx.fillRect(X+1,Y+1,TS-2,TS-2);
+    ctx.fillStyle="#6b4a26";ctx.fillRect(X+1,Y+5,TS-2,1);ctx.fillRect(X+1,Y+10,TS-2,1);
+  }else{
+    ctx.fillStyle="#63b55a";ctx.fillRect(X,Y,TS,TS);if(r<.3){ctx.fillStyle="#479640";ctx.fillRect(X+4,Y+7,3,2)}
+  }
+}
+function drawDecor(o,cx,cy){
+  var X=o.x*TS-cx,Y=o.y*TS-cy;
+  if(o.t==="palm"){
+    ctx.fillStyle="rgba(0,0,0,.2)";ctx.fillRect(X+3,Y+13,10,3);
+    outlined(ctx,[[6,-8,3,22,"#7a5a32"],[4,-12,8,3,"#3f8f4a"],[0,-10,5,3,"#58b04a"],[11,-10,5,3,"#58b04a"],[5,-16,6,4,"#58b04a"]],X,Y);
+  }else if(o.t==="rock"){outlined(ctx,[[2,8,12,7,"#8f8478"],[4,6,7,3,"#a69b8e"]],X,Y)}
+  else if(o.t==="stall"){outlined(ctx,[[0,2,32,13,"#8a5a2b"],[0,-8,32,8,o.c],[0,-8,4,8,"#f6ecd0"],[8,-8,4,8,"#f6ecd0"],[16,-8,4,8,"#f6ecd0"],[24,-8,4,8,"#f6ecd0"],[4,4,6,4,"#e8b34a"]],X,Y)}
+  else if(o.t==="dome"){outlined(ctx,[[0,8,32,24,"#eadcb0"],[4,0,24,9,"#2a6fb0"],[9,-4,14,5,"#2a6fb0"],[14,-8,4,5,"#e8b34a"],[12,18,8,14,"#5a3a22"]],X,Y)}
+  else if(o.t==="board"){
+    ctx.fillStyle="rgba(0,0,0,.2)";ctx.fillRect(X+1,Y+14,14,3);
+    outlined(ctx,[[2,-10,2,26,"#6b4a2b"],[12,-10,2,26,"#6b4a2b"],[0,-12,16,14,"#8a5a2b"],[2,-10,12,10,"#f6ecd0"],[7,-8,3,3,"#b3262e"],[3,-5,10,1,"#8a7a5a"]],X,Y);
+  }else if(o.t==="fountain"){
+    ctx.fillStyle="rgba(0,0,0,.2)";ctx.fillRect(X+1,Y+28,30,4);
+    outlined(ctx,[[0,12,32,18,"#cdb98f"],[3,14,26,12,"#4aa3d8"],[13,2,6,16,"#cdb98f"],[11,0,10,3,"#cdb98f"]],X,Y);
+    var w=reduce?0:Math.floor(clock*4)%3;ctx.fillStyle="#bfe6fa";ctx.fillRect(X+7+w*4,Y+17,4,1);ctx.fillRect(X+15,Y+4+w,2,6);
+  }else if(o.t==="vent"){
+    ctx.fillStyle="#2a1f1c";ctx.fillRect(X+4,Y+8,8,5);if(!reduce){var s=(clock*10+o.x*7)%20;ctx.fillStyle="rgba(120,110,110,"+(1-s/20)+")";ctx.fillRect(X+6,Y+6-s,4,4)}
+  }
+}
+function drawCoinPile(d,cx,cy){
+  var X=d.x*TS-cx,Y=d.y*TS-cy,s=d.s*TS;
+  outlined(ctx,[[s/2-8,s-9,16,7,"#e8b34a"],[s/2-5,s-13,10,5,"#f6d36a"],[s/2-2,s-16,4,4,"#ffe9a0"]],X,Y);
+  if(Math.floor(clock*3)%2===0){ctx.fillStyle="#ffffff";ctx.fillRect(X+s/2+4,Y+s-14,2,2)}
+}
+function nearestIslandName(){
+  var tx=P.x/TS,ty=P.y/TS;
+  if(Math.hypot(tx-HUB.cx,ty-HUB.cy)<HUB.rx+1.5)return HUB.name+" (Safe Hub Port)";
+  for(var i=0;i<ISLANDS.length;i++){
+    var isl=ISLANDS[i];
+    if(Math.hypot(tx-isl.cx,ty-isl.cy)<isl.rx+1.5)return (i+1)+". "+isl.inm+" — "+isl.sp;
+  }
+  return P.inBoat?"Open Sea (Sailing)":"Archipelago";
+}
+function draw(){
+  ctx.imageSmoothingEnabled=false;
+  var cx=Math.max(0,Math.min(WW-VW,Math.round(P.x-VW/2))),cy=Math.max(0,Math.min(WH-VH,Math.round(P.y-VH/2)));
+  var x0=Math.floor(cx/TS),y0=Math.floor(cy/TS),x,y;
+  for(y=y0;y<=Math.min(MH-1,y0+12);y++)for(x=x0;x<=Math.min(MW-1,x0+16);x++)drawTile(x,y,cx,cy);
+  wakes=wakes.filter(function(w){return w.life>0});
+  wakes.forEach(function(w){ctx.fillStyle="rgba(255,255,255,"+(w.life*.55).toFixed(2)+")";ctx.fillRect(Math.round(w.x-cx),Math.round(w.y-cy),3,2)});
+  var list=[],nowp=performance.now();
+  decor.forEach(function(o){if(o.x>=x0-3&&o.x<=x0+18&&o.y>=y0-2&&o.y<=y0+15)list.push({by:(o.t==="stall"||o.t==="board")?(o.y+1)*TS:(o.t==="dome"||o.t==="fountain"?(o.y+2)*TS:o.y*TS+TS),f:function(){drawDecor(o,cx,cy)}})});
+  beacons.forEach(function(b){
+    var m=monsters[b.i];if(m.alive)return;
+    var bx=b.x-cx,by=b.y-cy;if(bx<-20||bx>VW+20||by<-20||by>VH+20)return;
+    list.push({by:b.y,f:function(){ctx.fillStyle=OUT;ctx.fillRect(bx-2,by-12,4,13);ctx.fillStyle="#2fae74";ctx.fillRect(bx-3,by-15,6,5);ctx.fillStyle="#ffe27a";ctx.fillRect(bx-1,by-14,2,2)}});
+  });
+  if(mode==="quest")monsters.forEach(function(d){
+    if(!d.alive){list.push({by:(d.y+d.s)*TS,f:function(){drawCoinPile(d,cx,cy)}});return}
+    list.push({by:(d.y+d.s)*TS,f:function(){
+      var sc=d.boss?1.15:1,dx=d.x*TS-cx,dy=d.y*TS-cy;
+      if(dx<-60||dx>VW+60||dy<-60||dy>VH+60)return;
+      ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(dx+2,dy+d.s*TS-4,d.s*TS-4,4);
+      drawMonster(ctx,d,dx,dy,clock+d.i,sc,d.cool>0?.55:1,0);
+      if(d.cool>0){ctx.fillStyle="#b3262e";ctx.fillRect(dx+d.s*TS/2-5,dy-8,10,8);ctx.fillStyle="#fff";ctx.fillRect(dx+d.s*TS/2-2,dy-6,4,4)}
+      if(target&&target.o===d){var cxx=dx+d.s*TS/2,cyy=dy+d.s*TS-2,rr=d.s*TS/2+10+(reduce?0:Math.sin(clock*5)*2);
+        ctx.strokeStyle=d.cool>0?"#b3262e":"#f0b83c";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(cxx,cyy,rr,rr/2,0,0,Math.PI*2);ctx.stroke();
+        if(d.cool<=0){ctx.fillStyle=OUT;ctx.fillRect(cxx-6,dy-14,13,13);ctx.fillStyle="#f0b83c";ctx.fillRect(cxx-5,dy-13,11,11);ctx.fillStyle=OUT;ctx.font="bold 9px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("E",cxx,dy-7)}}
+    }});
+  });
+  if(target&&(target.kind==="obj"||target.kind==="dock")){
+    var ox,oy;
+    if(target.kind==="obj"){ox=(target.o.x+target.o.w/2)*TS-cx;oy=(target.o.y+target.o.h)*TS-cy}
+    else{ox=target.o.x*TS+8-cx;oy=target.o.y*TS+8-cy}
+    list.push({by:99999,f:function(){
+      ctx.strokeStyle="#f0b83c";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(ox,oy,16,8,0,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle=OUT;ctx.fillRect(ox-6,oy-22,13,13);ctx.fillStyle="#f0b83c";ctx.fillRect(ox-5,oy-21,11,11);
+      ctx.fillStyle=OUT;ctx.font="bold 9px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("E",ox,oy-15);
+    }});
+  }
+  for(var id in remote){(function(r){
+    list.push({by:r.y,f:function(){
+      var rx=Math.round(r.x-cx),ry=Math.round(r.y-cy);if(rx<-30||rx>VW+30||ry<-10||ry>VH+60)return;
+      var mv=r.mv&&Math.hypot(r.tx-r.x,r.ty-r.y)>.8;
+      drawChar(ctx,rx,ry,{arch:r.ar,style:r.st,robe:ROBES[r.rb]},r.d,Math.floor(clock*8)%2,mv&&!reduce?(Math.floor(clock*8)%2):0,r.bt);
+      plate(rx,ry,r.nm,r.md,false);
+      if(r.eu>nowp&&r.em)bubble(rx,ry,EMOTES[r.em]);
+    }});
+  })(remote[id])}
+  list.push({by:P.y,f:function(){
+    var px=Math.round(P.x-cx),py=Math.round(P.y-cy);
+    drawChar(ctx,px,py,me,P.dir,Math.floor(clock*8)%2,P.mv&&!reduce?(Math.floor(clock*8)%2):0,P.inBoat);
+    plate(px,py,me.name,modeCode(),true);
+    if(emoteT&&nowp<emoteUntil&&emoteId)bubble(px,py,EMOTES[emoteId]);
+  }});
+  list.sort(function(a,b){return a.by-b.by}).forEach(function(o){o.f()});
+  drops=drops.filter(function(d){return d.life>0});
+  drops.forEach(function(d){ctx.fillStyle="#bfe6fa";ctx.fillRect(Math.round(d.x-cx),Math.round(d.y-cy),2,2)});
+  var dusk=.28*(0.5-0.5*Math.cos(elapsedWorld/240*Math.PI*2));
+  if(dusk>0.01){ctx.fillStyle="rgba(32,20,64,"+dusk.toFixed(3)+")";ctx.fillRect(0,0,VW,VH);
+    ctx.globalCompositeOperation="lighter";lanterns.forEach(function(l){var lx=l.x-cx,ly=l.y-cy;
+      if(lx<-40||lx>VW+40||ly<-40||ly>VH+40)return;
+      var g=ctx.createRadialGradient(lx,ly,1,lx,ly,34);g.addColorStop(0,"rgba(255,190,80,"+(dusk*1.6).toFixed(3)+")");g.addColorStop(1,"rgba(255,190,80,0)");ctx.fillStyle=g;ctx.fillRect(lx-34,ly-34,68,68)});
+    ctx.globalCompositeOperation="source-over"}
+  lanterns.forEach(function(l){var lx=l.x-cx,ly=l.y-cy;if(lx<-10||lx>VW+10||ly<-10||ly>VH+10)return;ctx.fillStyle=OUT;ctx.fillRect(lx-1,ly-9,3,11);ctx.fillStyle="#e8b34a";ctx.fillRect(lx-2,ly-12,5,5)});
+  motes.forEach(function(m){ctx.fillStyle="rgba(255,235,190,.35)";ctx.fillRect(Math.round(m.x),Math.round(m.y),m.s,m.s)});
+  // Minimap (sea-chart)
+  var mx=VW-MW*0.75-4,my=4,mw=Math.round(MW*0.75),mh=Math.round(MH*0.75);
+  ctx.fillStyle=OUT;ctx.fillRect(mx-2,my-2,mw+4,mh+4);ctx.drawImage(mm,0,0,MW,MH,mx,my,mw,mh);
+  if(mode==="quest")monsters.forEach(function(d){ctx.fillStyle=d.alive?(d.boss?"#ff4040":"#ffd34d"):"#2fae74";ctx.fillRect(mx+d.cx*0.75-1,my+d.cy*0.75-1,d.boss?3:2,d.boss?3:2)});
+  for(var id3 in remote){var rr=remote[id3];ctx.fillStyle="#52d3ff";ctx.fillRect(mx+rr.x/TS*0.75-1,my+rr.y/TS*0.75-1,2,2)}
+  if(Math.floor(clock*3)%2===0){ctx.fillStyle="#fff";ctx.fillRect(mx+P.x/TS*0.75-1,my+P.y/TS*0.75-1,3,3)}
+  $("locTag").textContent=nearestIslandName();
+}
+
+/* ================= UPDATE ================= */
+function blockedAt(x,y){
+  var pts=[[x-5,y-3],[x+5,y-3],[x-5,y+1],[x+5,y+1]];
+  for(var i=0;i<4;i++){
+    var tx=Math.floor(pts[i][0]/TS),ty=Math.floor(pts[i][1]/TS);
+    if(tx<0||ty<0||tx>=MW||ty>=MH)return true;
+    var k=ty*MW+tx,t=tiles[k];
+    if(P.inBoat){
+      // Boat moves on water (0) and docks (6)
+      if(t!==0&&t!==6)return true;
+    }else{
+      if(t===0)return true;
+      if(solid[k]||(mode==="quest"&&dsolid[k]))return true;
+    }
+  }
+  return false;
+}
+var KM={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right",W:"up",S:"down",A:"left",D:"right"};
+function sendEmote(i){
+  if(state!=="play")return;emoteId=i;emoteT=Date.now();emoteUntil=performance.now()+3500;sfx.pop();pub(true);
+}
+function splash(){
+  sfx.splash();var fx=(HUB.cx-2)*TS+16,fy=(HUB.cy+1)*TS+8;
+  for(var i=0;i<18;i++)drops.push({x:fx+(Math.random()-.5)*14,y:fy+(Math.random()-.5)*8,vx:(Math.random()-.5)*30,vy:-20-Math.random()*30,life:.9});
+  sendEmote(5);
+}
+function toggleBoat(dock){
+  sfx.board();
+  if(!P.inBoat){
+    P.inBoat=true;
+    var off=dock.side==="e"?[14,0]:(dock.side==="w"?[-14,0]:(dock.side==="s"?[0,14]:[0,-14]));
+    P.x=dock.x*TS+8+off[0];P.y=dock.y*TS+8+off[1];
+  }else{
+    P.inBoat=false;
+    P.x=dock.lx*TS+8;P.y=dock.ly*TS+8;
+  }
+  $("hMode").textContent=P.inBoat?"Sailing":"On Foot";
+  pub(true);
+}
+function update(dt){
+  motes.forEach(function(m){m.x+=m.v*dt;m.y-=m.v*.2*dt;if(m.x>VW)m.x=0;if(m.y<0)m.y=VH});
+  drops.forEach(function(d){d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=90*dt;d.life-=dt});
+  wakes.forEach(function(w){w.life-=dt});
+  P.mv=false;
+  if(joined)syncRemote(dt);
+  if(state!=="play"){if(joined)pub(false);return}
+  elapsedWorld+=dt;
+  if(mode==="quest")elapsed+=dt;
+  var dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
+  if(dx||dy){
+    var l=Math.sqrt(dx*dx+dy*dy),sp=(P.inBoat?88:62)*dt,nx=P.x+dx/l*sp,ny=P.y+dy/l*sp;
+    if(!blockedAt(nx,P.y))P.x=nx;if(!blockedAt(P.x,ny))P.y=ny;
+    P.mv=true;P.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?1:0);
+    if(P.inBoat&&Math.random()<.35)wakes.push({x:P.x+(Math.random()-.5)*6,y:P.y+4,life:.7});
+  }
+  monsters.forEach(function(d){if(d.cool>0)d.cool=Math.max(0,d.cool-dt)});
+  target=null;var best=999;
+  if(mode==="quest"&&!P.inBoat)monsters.forEach(function(d){if(!d.alive)return;var r=d.s*TS/2,d2=Math.hypot(P.x-(d.x*TS+r),P.y-(d.y*TS+d.s*TS));if(d2<r+28&&d2<best){best=d2;target={kind:"monster",o:d}}});
+  if(!P.inBoat)OBJS.forEach(function(o){var d2=Math.hypot(P.x-(o.x+o.w/2)*TS,P.y-(o.y+o.h)*TS);if(d2<o.w*TS/2+24&&d2<best){best=d2;target={kind:"obj",o:o}}});
+  docks.forEach(function(dk){
+    var d2=Math.hypot(P.x-(dk.x*TS+8),P.y-(dk.y*TS+8));
+    if(d2<30&&d2<best){best=d2;target={kind:"dock",o:dk}}
+  });
+  var pr=$("prompt");
+  if(target){
+    pr.hidden=false;
+    if(target.kind==="monster")pr.textContent=target.o.cool>0?"Resting… "+Math.ceil(target.o.cool)+" s":"Press E or A: Challenge "+target.o.sp;
+    else if(target.kind==="dock")pr.textContent=P.inBoat?"Press E or A: Dock at "+target.o.name:"Press E or A: Board boat & sail";
+    else pr.textContent="Press E or A: "+target.o.label;
+  }else pr.hidden=true;
+  if(mode==="quest"){var m=Math.floor(elapsed/60),s=Math.floor(elapsed%60);$("hTime").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+  if(joined)pub(false);
+  if(clock%1<dt)netUI();
+}
+function loop(ts){
+  var dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;clock+=dt;
+  update(dt);
+  if(!$("s-game").hidden)draw();
+  if(!$("battle").hidden)drawBattle(dt);
+  requestAnimationFrame(loop);
+}
+
+/* ================= BATTLE ================= */
+function drawBattle(dt){
+  if(!bt)return;bt.t+=dt;
+  bctx.imageSmoothingEnabled=false;bctx.clearRect(0,0,150,90);
+  var dark=bt.d.biome===4||bt.d.biome===6;
+  var g=bctx.createLinearGradient(0,0,0,90);g.addColorStop(0,dark?"#3a2428":"#8fc0e8");g.addColorStop(1,dark?"#1c1214":"#f0d9a0");
+  bctx.fillStyle=g;bctx.fillRect(0,0,150,90);
+  bctx.fillStyle=dark?"#2a1f1c":"#d9b86a";bctx.fillRect(0,70,150,20);
+  var sc=bt.d.boss?2.1:1.9,xo=0,yo=0,al=1;
+  if(bt.mode==="lunge"){var k=bt.t/.6;xo=Math.sin(Math.min(1,k)*Math.PI)*-18;yo=Math.sin(Math.min(1,k)*Math.PI)*8;if(k>=1){bt.mode="idle"}}
+  if(bt.mode==="dissolve"){al=Math.max(0,1-bt.t/1.1);yo=-bt.t*10}
+  if(al>0)drawMonster(bctx,bt.d,(150-34*sc)/2+10,(66-30*sc)+yo,bt.t+bt.d.i,sc,al,xo);
+  if(bt.mode==="dissolve"){
+    for(var i=0;i<24;i++){var a=i*1.7,r=bt.t*38+i%5*4;bctx.fillStyle=i%2?"#f0b83c":"#2fae74";bctx.fillRect(Math.round(75+Math.cos(a)*r),Math.round(45+Math.sin(a)*r*.7),2,2)}
+  }
+}
+function openBattle(d){
+  state="battle";keys={};sfx.open();pub(true);
+  bt={d:d,t:0,mode:"idle",phase:"intro"};
+  var q=Q[d.i];
+  $("bTitle").textContent="Island "+(d.i+1)+"/15 · "+d.n+" ("+d.sp+")";
+  $("bVice").textContent=d.inm+" · Symbol: "+d.v+" · Topic: "+q.th;
+  $("bQ").textContent=q.q;
+  $("bFb").hidden=true;$("bOpts").innerHTML="";$("bcard").classList.remove("flash","rad");
+  var row=$("bRow");row.innerHTML="";
+  var a=el("button","btn","Accept the challenge"),b=el("button","btn alt","Decline");
+  a.onclick=showOptions;b.onclick=closeBattle;row.appendChild(a);row.appendChild(b);
+  $("battle").hidden=false;a.focus();
+}
+function showOptions(){
+  var q=Q[bt.d.i];bt.phase="answer";$("bRow").innerHTML="";
+  var opts=shuffle([{t:q.c,ok:true},{t:q.w[0],ok:false},{t:q.w[1],ok:false}]),box=$("bOpts");box.innerHTML="";
+  opts.forEach(function(o,i){
+    var b=el("button","opt",String.fromCharCode(65+i)+". "+o.t);
+    b.onclick=function(){submit(o,b,opts)};box.appendChild(b);
+  });
+  box.firstChild.focus();
+}
+function submit(o,btn,opts){
+  if(bt.phase!=="answer")return;bt.phase="result";
+  var q=Q[bt.d.i],btns=$("bOpts").children,i;
+  for(i=0;i<btns.length;i++){btns[i].disabled=true;if(opts[i].ok)btns[i].classList.add("ok")}
+  var fb=$("bFb");fb.innerHTML="";fb.hidden=false;
+  if(o.ok){
+    G.score+=100;G.def++;G.right++;bt.d.alive=false;setMonsterSolid();bt.t=0;bt.mode="dissolve";sfx.ok();
+    $("bcard").classList.add("rad");
+    fb.appendChild(el("p","hd","Correct! +100 points"));fb.appendChild(el("p",null,bt.d.n+" is defeated and the island beacon is lit!"));
+  }else{
+    btn.classList.add("bad");G.lives--;G.wrong++;bt.d.cool=8;bt.t=0;bt.mode="lunge";sfx.bad();
+    $("bcard").classList.add("flash");
+    fb.appendChild(el("p","hd","Not this time. −1 life"));
+    fb.appendChild(el("p",null,"The correct answer was: "+q.c));
+  }
+  fb.appendChild(el("p",null,q.e));
+  hud();pub(true);
+  var row=$("bRow");row.innerHTML="";var c=el("button","btn","Continue");c.onclick=closeBattle;row.appendChild(c);c.focus();
+}
+function closeBattle(){
+  var wasResult=bt&&bt.phase==="result";
+  $("battle").hidden=true;bt=null;keys={};state="play";
+  if(wasResult){
+    if(G.lives<=0){endGame(false);return}
+    if(G.def>=15){endGame(true);return}
+  }
+  pub(true);
+}
+
+/* ================= HUD & SCREENS ================= */
+function hud(){
+  $("hProg").textContent="Islands: "+G.def+"/15";$("hScore").textContent=G.score+" pts";
+  $("hLives").textContent="♥".repeat(Math.max(0,G.lives))+"♡".repeat(Math.max(0,3-G.lives));
+  $("hMode").textContent=P.inBoat?"Sailing":"On Foot";
+  $("hud").className=mode==="quest"?"":"lobby";
+}
+function show(id){["s-load","s-menu","s-char","s-game","s-lb","s-end"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function fmt(s){var m=Math.floor(s/60),r=Math.floor(s%60);return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function lbGet(){
+  if (netMode === "firebase" && globalLb.length) return globalLb;
+  try { return JSON.parse(localStorage.getItem("miq-lb") || "[]"); } catch(e) { return []; }
+}
+function lbAdd(e){
+  var l = [];
+  try { l = JSON.parse(localStorage.getItem("miq-lb") || "[]"); } catch(x) {}
+  l.push(e); l.sort(function(a, b){ return b.s - a.s || a.t - b.t; }); l = l.slice(0, 5);
+  try { localStorage.setItem("miq-lb", JSON.stringify(l)); } catch(x) {}
+  if (netMode === "firebase" && fbLbRef) fbLbRef.push({ n: e.n, s: e.s, d: e.d, t: e.t, ts: Date.now() }).catch(function(){});
+}
+function showLb(){
+  var b=$("lbBody");b.innerHTML="";var l=lbGet();
+  if(!l.length){b.appendChild(el("p",null,"No voyages saved yet. Finish a quest to appear here."))}
+  else{var t=el("table","lb"),h=el("tr");["#","Name","Score","Islands","Time"].forEach(function(x){h.appendChild(el("th",null,x))});t.appendChild(h);
+    l.forEach(function(e,i){var r=el("tr");[i+1,e.n,e.s,e.d+"/15",fmt(e.t)].forEach(function(x){r.appendChild(el("td",null,String(x)))});t.appendChild(r)});b.appendChild(t)}
+  show("s-lb");state="lb";
+}
+function enterLobby(){
+  mode="lobby";joined=true;state="play";keys={};P.inBoat=false;
+  P.x=START.x*TS+8;P.y=START.y*TS+8;
+  G={score:0,lives:3,def:0,right:0,wrong:0};
+  $("hName").textContent=me.name;hud();show("s-game");netUI();pub(true);
+}
+function startQuest(){
+  G={score:0,lives:3,def:0,right:0,wrong:0};elapsed=0;mode="quest";P.inBoat=false;
+  P.x=START.x*TS+8;P.y=START.y*TS+8;P.dir=0;keys={};
+  monsters.forEach(function(d){d.alive=true;d.cool=0});setMonsterSolid();
+  $("hTime").textContent="00:00";hud();closePanels();state="play";pub(true);
+}
+function toLobby(){
+  mode="lobby";P.inBoat=false;P.x=START.x*TS+8;P.y=START.y*TS+8;
+  G={score:0,lives:3,def:0,right:0,wrong:0};hud();
+  show("s-game");state="play";keys={};pub(true);
+}
+function endGame(win){
+  state="end";win?sfx.win():sfx.lose();
+  if(G.score>0)lbAdd({n:me.name,s:G.score,d:G.def,t:Math.round(elapsed)});
+  $("endTitle").textContent=win?"Victory! The archipelago is restored":"Game over";
+  $("endMsg").textContent=win?"You defeated all 15 unique monsters and restored fair trade across the seas.":"You lost all 3 lives. Review the explanations and set sail again.";
+  var box=$("endStats");box.innerHTML="";
+  [["Final score",G.score],["Monsters defeated",G.def+" of 15"],["Correct answers",G.right],["Wrong answers",G.wrong],["Lives remaining",Math.max(0,G.lives)],["Time",fmt(elapsed)]].forEach(function(r){
+    var d=el("div","stat");d.appendChild(el("span",null,r[0]));d.appendChild(el("strong",null,String(r[1])));box.appendChild(d)});
+  show("s-end");
+}
+function closePanels(){["board","players","pause"].forEach(function(i){$(i).hidden=true})}
+function pause(){if(state!=="play")return;state="pause";keys={};$("pLobby").hidden=mode!=="quest";$("pause").hidden=false;$("resumeBtn").focus()}
+function resume(){$("pause").hidden=true;state="play"}
+function openPlayers(){if(state!=="play")return;state="panel";keys={};renderPlayers();$("players").hidden=false;$("plClose").focus()}
+function closePlayers(){$("players").hidden=true;state="play"}
+function openBoard(){
+  state="panel";keys={};var c=$("boardCard");c.innerHTML="";
+  c.appendChild(el("h2",null,"Quest Board — 15 Challenge Islands"));
+  c.appendChild(el("p",null,"Sail from Jazeera al-Souq to any of the 15 monster islands. Each guardian holds a unique Fiqh Muamalat scenario."));
+  var grid=el("div","isle-grid");
+  monsters.forEach(function(m,i){
+    var it=el("div","isle-item"+(m.alive?"":" done"));
+    it.textContent=(i+1)+". "+m.inm+" — "+m.sp+(m.alive?"":" ✓");
+    grid.appendChild(it);
+  });
+  c.appendChild(grid);
+  var row=el("div","row");
+  if(mode==="lobby"){var b=el("button","btn","Begin my island quest");b.onclick=startQuest;row.appendChild(b)}
+  else{
+    var k=el("button","btn","Keep sailing");k.onclick=closeBoard;row.appendChild(k);
+    var a=el("button","btn alt","Abandon quest");a.onclick=function(){closeBoard();toLobby()};row.appendChild(a);
+  }
+  var cl=el("button","btn alt","Close");cl.onclick=closeBoard;row.appendChild(cl);c.appendChild(row);
+  $("board").hidden=false;row.firstChild.focus();
+}
+function closeBoard(){$("board").hidden=true;state="play"}
+
+/* ================= CHARACTER SELECT ================= */
+function previewCanvas(i){
+  var c=document.createElement("canvas");c.width=32;c.height=40;var x=c.getContext("2d");x.imageSmoothingEnabled=false;
+  drawChar(x,16,34,{arch:i,style:0,robe:me.robe},0,0,0,false);return c;
+}
+function renderChars(){
+  var box=$("chars");box.innerHTML="";
+  ARCH.forEach(function(a,i){
+    var b=el("button","chr");b.setAttribute("aria-pressed",me.arch===i);b.appendChild(previewCanvas(i));b.appendChild(el("span",null,a.n));
+    b.onclick=function(){me.arch=i;me.style=0;renderChars();renderStyles()};box.appendChild(b)});
+}
+function renderStyles(){
+  var s=$("styleSel");s.innerHTML="";ARCH[me.arch].styles.forEach(function(n,i){var o=el("option",null,n);o.value=i;s.appendChild(o)});s.value=me.style;
+}
+function renderSwatches(){
+  var box=$("sw");box.innerHTML="";var nm=["Emerald","Lapis","Gold","Crimson"];
+  ROBES.forEach(function(c,i){var b=el("button");b.style.background=c;b.setAttribute("aria-label",nm[i]+" robe");b.setAttribute("aria-pressed",me.robe===c);
+    b.onclick=function(){me.robe=c;renderSwatches();renderChars()};box.appendChild(b)});
+}
+
+/* ================= INPUT ================= */
+function interact(){
+  if(state!=="play"||!target)return;
+  if(target.kind==="monster"){if(target.o.cool<=0)openBattle(target.o)}
+  else if(target.kind==="dock"){toggleBoat(target.o)}
+  else if(target.o.id==="board")openBoard();
+  else if(target.o.id==="fountain")splash();
+}
+window.addEventListener("keydown",function(e){
+  if(state==="play"){
+    if(KM[e.key]){keys[KM[e.key]]=true;e.preventDefault()}
+    else if(e.key==="e"||e.key==="E"||e.key==="Enter"||e.key===" "){e.preventDefault();interact()}
+    else if(e.key==="Escape")pause();
+    else if(e.key==="p"||e.key==="P")openPlayers();
+    else if(e.key==="m"||e.key==="M")toggleMusic();
+    else if(e.key>="1"&&e.key<="4")sendEmote(+e.key);
+  }else if(state==="battle"){
+    if(e.key==="Escape"&&bt&&bt.phase==="intro")closeBattle();
+    var n=e.key.toLowerCase();
+    if(bt&&bt.phase==="answer"&&(n==="1"||n==="2"||n==="3"||n==="a"||n==="b"||n==="c")){
+      var idx=n==="1"||n==="a"?0:(n==="2"||n==="b"?1:2),b=$("bOpts").children[idx];if(b)b.click()}
+  }else if(state==="pause"&&e.key==="Escape")resume();
+  else if(state==="panel"&&e.key==="Escape"){if(!$("players").hidden)closePlayers();else closeBoard()}
+});
+window.addEventListener("keyup",function(e){if(KM[e.key])keys[KM[e.key]]=false});
+window.addEventListener("blur",function(){keys={}});
+Array.prototype.forEach.call($("dpad").querySelectorAll("button"),function(b){
+  var k=b.dataset.k;
+  b.addEventListener("pointerdown",function(e){e.preventDefault();keys[k]=true;b.classList.add("on")});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){b.addEventListener(ev,function(){keys[k]=false;b.classList.remove("on")})});
+});
+$("aBtn").addEventListener("pointerdown",function(e){e.preventDefault();interact()});
+$("emBtn").addEventListener("pointerdown",function(e){e.preventDefault();emIdx=emIdx%4+1;sendEmote(emIdx)});
+$("playBtn").onclick=function(){show("s-char");state="char";renderChars();renderStyles();renderSwatches();$("nameIn").value=me.name==="Musafir"?"":me.name};
+$("howBtn").onclick=function(){$("how").hidden=!$("how").hidden};
+$("lbBtn").onclick=showLb;$("lbBack").onclick=function(){show("s-menu");state="menu"};
+$("endLb").onclick=showLb;
+$("backBtn").onclick=function(){show("s-menu");state="menu"};
+$("styleSel").onchange=function(){me.style=+this.value};
+$("startBtn").onclick=function(){me.name=($("nameIn").value.trim()||"Musafir").replace(/[^\w\u0600-\u06FF .’'-]/g,"").slice(0,14)||"Musafir";enterLobby()};
+$("toLobby").onclick=toLobby;$("againBtn").onclick=function(){toLobby();startQuest()};
+$("pauseBtn").onclick=pause;$("resumeBtn").onclick=resume;$("plBtn").onclick=openPlayers;$("plClose").onclick=closePlayers;
+$("pLobby").onclick=function(){$("pause").hidden=true;toLobby()};
+$("quitBtn").onclick=function(){$("pause").hidden=true;leaveIsland();mode="lobby";show("s-menu");state="menu";netUI()};
+
+/* ================= BOOT ================= */
+build();syncAudioUI();netInit();
+var lp=0,lt=setInterval(function(){lp+=14+Math.random()*10;$("loadBar").style.width=Math.min(100,lp)+"%";
+  if(lp>=100){clearInterval(lt);show("s-menu");state="menu"}},120);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
